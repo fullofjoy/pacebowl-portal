@@ -144,7 +144,7 @@ def render_shell(path_slug, title, desc, keywords, json_ld_graph, body_html, inl
   <footer class="pb-footer">
     <div class="pb-container pb-footer-inner">
       <div>
-        <strong>PaceBowl Pet Nutrition Studio</strong> · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
+        <strong>PaceBowl Pet Nutrition Studio</strong> · Operated by Aeterna Paws Memorials LLC (Wyoming, USA) · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
       </div>
       <div class="pb-footer-links">
         <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
@@ -1454,7 +1454,7 @@ Sitemap: {SITE}/sitemap.xml
   <footer class="pb-footer">
     <div class="pb-container pb-footer-inner">
       <div>
-        <strong>PaceBowl Pet Nutrition Studio</strong> · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
+        <strong>PaceBowl Pet Nutrition Studio</strong> · Operated by Aeterna Paws Memorials LLC (Wyoming, USA) · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
       </div>
       <div class="pb-footer-links">
         <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
