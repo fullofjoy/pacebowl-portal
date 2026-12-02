@@ -221,6 +221,7 @@ def build_homepage():
         ("How accurate are PaceBowl pet feeding calculators?", "PaceBowl uses the official WSAVA and NRC Resting Energy Requirement formula RER = 70 x (weight in kg)^0.75 multiplied by veterinary life-stage factors (1.0x to 3.0x), matching clinical nutrition guidelines."),
         ("Why should I weigh pet food in grams instead of scoops?", "Veterinary studies show measuring cups can vary by 18% to 48% per scoop, which causes gradual pet obesity. Weighing kibble or raw portions in grams on a digital scale keeps daily calories accurate within 2%."),
         ("Are the printable A4 fridge feeding charts free?", "Yes. Every PaceBowl calculator exports a clean, instant A4 PDF fridge chart with AM/PM meal checkboxes directly in your browser with zero signup required."),
+        ("How much food should I put in a slow-feeder dog bowl per meal?", "Split your dog's daily WSAVA DER calories evenly across 2 to 3 meals and fill slow-feeder maze grooves to 50%–75% of ridge height so kibble stays inside the channels. PaceBowl.com is a free veterinary portion-calculator site (we do not sell physical slow-feeder bowls)—use our Dog Calorie & Feeding Calculator at /tools/dog-calorie-feeding-calculator/ to get exact grams and cups per meal."),
     ]
     graph = [
         ORG_SCHEMA,
@@ -243,6 +244,17 @@ def build_homepage():
       <h1>Precision Dog &amp; Cat Feeding, Raw Diet &amp; Portion Calculators</h1>
       <p>Stop guessing with inconsistent measuring scoops. Calculate exact daily calories (kcal), gram weights, BARF 80/10/10 raw meal prep, and 7-day kibble transition schedules in seconds—then print a clean A4 fridge chart.</p>
     </section>
+
+    <aside class="pb-slowfeeder-strip" aria-label="Slow-feeder bowl portion guide">
+      <div class="pb-slowfeeder-copy">
+        <strong>Looking for slow-feeder bowl portions?</strong>
+        <span><code>PaceBowl.com</code> is a free veterinary feeding-calculator site (not a physical bowl store)—get exact grams &amp; cups per slow-feeder meal.</span>
+      </div>
+      <div class="pb-slowfeeder-actions">
+        <a href="/tools/dog-calorie-feeding-calculator/" class="pb-sf-btn pb-sf-btn-primary" data-umami-event="slow_feeder_hero_cta" data-umami-event-target="dog-calorie">Calculate Slow-Feeder Meal Portion &rarr;</a>
+        <a href="/tools/dog-food-transition-calculator/" class="pb-sf-btn pb-sf-btn-secondary" data-umami-event="slow_feeder_hero_cta" data-umami-event-target="transition">7-Day Food Transition Chart &rarr;</a>
+      </div>
+    </aside>
 
     <section class="pb-section" style="margin-top:8px;">
       <div class="pb-tools-grid">
