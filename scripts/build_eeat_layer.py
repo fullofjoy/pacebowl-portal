@@ -304,7 +304,7 @@ NEW_FOOTER_LINKS = """      <div class="pb-footer-links">
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
-        <a href="mailto:support@pacebowl.com">Contact</a>
+        <a href="mailto:support@pacebowl.com">support@pacebowl.com</a>
         <a href="/llms.txt">llms.txt</a>
       </div>"""
 

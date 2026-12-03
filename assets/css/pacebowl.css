@@ -153,6 +153,15 @@ table.pb-table td {
 }
 table.pb-table tr:nth-child(even) td { background: #FCFBF9; }
 
+/* Desktop 2-column calculator layout: keep wide tables (e.g. puppy growth
+   milestones) inside the ~460px card at >=821px without horizontal scrolling.
+   Mobile keeps overflow-x: auto on .pb-table-wrap as the fallback. */
+@media (min-width: 821px) {
+  table.pb-table { font-size: 13px; }
+  table.pb-table th, table.pb-table td { padding: 8px 10px; }
+  table.pb-table th { white-space: normal; }
+}
+
 /* Editorial & FAQ sections */
 .pb-section { margin: 36px 0; }
 .pb-section h2 { font-size: 22px; margin: 0 0 12px; color: var(--ink); letter-spacing: -0.015em; }

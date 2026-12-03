@@ -206,8 +206,11 @@
     const dryKcalPerCup = Math.max(200, Math.min(700, Number(opts.dryKcalPerCup) || 400));
     const dryKcalPerKg = Math.max(2500, Math.min(5500, Number(opts.dryKcalPerKg) || 3800));
 
-    const rer = calcRER(weightKg);
-    const der = rer * stage.factor;
+    // Round RER first, then DER: downstream values (remaining kcal, dry g/cups)
+    // must derive from the rounded chain so live output matches the static
+    // table / worked example / FAQ (10 lb: RER 218 -> DER 262, 47 g, 0.44 cup).
+    const rer = Math.round(calcRER(weightKg));
+    const der = Math.round(rer * stage.factor);
     const wetKcal = wetCansPerDay * kcalPerWetCan;
     const remainingDryKcal = Math.max(0, der - wetKcal);
     const dryCupsPerDay = remainingDryKcal / dryKcalPerCup;
