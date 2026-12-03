@@ -90,7 +90,6 @@ def render_shell(path_slug, title, desc, keywords, json_ld_graph, body_html, inl
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <meta name="keywords" content="{keywords}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" type="application/json" href="{SITE}/.well-known/agent-skills/index.json" title="Agent Skills Index">
@@ -1033,7 +1032,7 @@ def build_cat_calorie_page():
 def build_puppy_weight_page():
     slug = "/tools/puppy-adult-weight-calculator/"
     title = "Puppy Adult Weight Calculator — Breed Growth Chart"
-    desc = "Free puppy adult weight calculator. Estimate your puppy's adult weight in lbs and kg from 6 to 52 weeks across Toy, Small, Medium, Large, and Giant breeds."
+    desc = "Free puppy adult weight calculator. Estimate your puppy’ adult weight in lbs and kg from 6 to 52 weeks across Toy, Small, Medium, Large, and Giant breeds."
     faqs = [
         ("How do I estimate my puppy's adult weight?", "Toy and small breeds reach 50% of adult weight around 14-16 weeks, medium breeds around 16-18 weeks, and large/giant breeds around 20-24 weeks. Our calculator adjusts the growth curve specifically for your breed size category."),
         ("When do large breed puppies stop growing?", "Large breeds (55-95 lbs, such as Golden Retrievers and Labradors) finish most skeletal growth around 14 to 16 months (60-68 weeks), while giant breeds (95+ lbs) continue filling out until 18 to 24 months."),

@@ -304,6 +304,7 @@ NEW_FOOTER_LINKS = """      <div class="pb-footer-links">
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
+        <a href="mailto:support@pacebowl.com">Contact</a>
         <a href="/llms.txt">llms.txt</a>
       </div>"""
 
@@ -602,7 +603,7 @@ def build_trust_pages():
                 <p><strong>No. All PaceBowl calculators and A4 PDF fridge chart exports run 100% locally inside your web browser using client-side JavaScript.</strong> We do not require accounts, do not set advertising cookies, and do not transmit your pet's name, weight, or diet inputs to any backend server.</p>
                 <ul>
                   <li><strong>Cookieless Analytics:</strong> We use privacy-focused Umami analytics to count aggregate pageviews without storing personal data or cross-site tracking cookies.</li>
-                  <li><strong>Voluntary Feedback:</strong> If you choose to submit a bug report or formula variance via the Feedback button, only the message you explicitly type is sent to our editorial team.</li>
+                  <li><strong>Voluntary Feedback:</strong> If you choose to submit a bug report or formula variance via the Feedback button, only the message you explicitly type is sent to our editorial team. We review feedback within 48 hours.</li>
                 </ul>
               </div>
             </section>""",
@@ -610,7 +611,7 @@ def build_trust_pages():
         (
             "/terms/",
             "Terms of Use & Veterinary Disclaimer | PaceBowl Pet Nutrition",
-            "Terms of use and veterinary medical disclaimer for PaceBowl Pet Nutrition's free dog and cat feeding, BARF raw diet, transition, and puppy weight calculators.",
+            "Terms of use and veterinary medical disclaimer for PaceBowl Pet Nutrition’ free dog and cat feeding, BARF raw diet, transition, and puppy weight calculators.",
             "PaceBowl terms of use, veterinary nutrition disclaimer, pet feeding calculator terms",
             "What Are the Terms & Veterinary Limits of PaceBowl?",
             """
@@ -628,6 +629,7 @@ def build_trust_pages():
                   <li><strong>Consult Your Veterinarian:</strong> Always consult a licensed veterinarian before putting a pet on a weight-loss diet, transitioning to raw food, or managing medical conditions such as diabetes, pancreatitis, or kidney disease.</li>
                   <li><strong>Verify Bag Labels:</strong> Pet food manufacturers periodically reformulate kcal/cup and kcal/kg values; always check the current Guaranteed Analysis panel on your physical bag or can.</li>
                   <li><strong>Free Personal &amp; Clinic Use:</strong> Pet owners, shelters, and veterinary clinics may freely use and print PaceBowl A4 feeding charts for non-commercial care.</li>
+                  <li><strong>Free Calculators:</strong> PaceBowl offers 5 free calculators that run 100% client-side at $0 with 0 accounts required.</li>
                 </ul>
               </div>
             </section>""",
