@@ -95,6 +95,14 @@
           msgBox.style.background = '#ecfdf5';
           msgBox.style.color = '#065f46';
           msgBox.textContent = 'Thank you! Sent directly to the PaceBowl team.';
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', {
+                lead_type: 'pacebowl_feedback',
+                transport_type: 'beacon',
+              });
+            }
+          } catch (_) {}
           form.reset();
           setTimeout(close, 1600);
         } else {
@@ -114,4 +122,83 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/**
+ * PaceBowl — Production-Guarded Idle GA4 Loader (G-SNT5V52ELZ) & Umami Event Bridge
+ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  var GA4_ID = 'G-SNT5V52ELZ';
+  var ga4Loaded = false;
+
+  function isGa4Allowed() {
+    try {
+      if (window.navigator.webdriver || /HeadlessChrome|Playwright|Puppeteer/i.test(window.navigator.userAgent || '')) {
+        return false;
+      }
+      var h = window.location.hostname || '';
+      if (h === 'localhost' || h === '127.0.0.1' || /\.(pages\.dev|workers\.dev|instabox\.tech)$/i.test(h)) {
+        return false;
+      }
+      if (new URLSearchParams(window.location.search || '').get('umami_ignore') === '1') {
+        return false;
+      }
+      if (window.localStorage && window.localStorage.getItem('umami.disabled') === '1') {
+        return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function initGa4Lazy() {
+    if (ga4Loaded || !isGa4Allowed()) return;
+    ga4Loaded = true;
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+      var first = document.getElementsByTagName('script')[0];
+      if (first && first.parentNode) first.parentNode.insertBefore(s, first);
+      else if (document.head) document.head.appendChild(s);
+    } catch (_) {}
+  }
+
+  if (isGa4Allowed()) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+      if (arguments[0] === 'event') initGa4Lazy();
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_ID, {
+      transport_type: 'beacon',
+      anonymize_ip: true,
+    });
+    window.addEventListener('load', function () {
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(initGa4Lazy, { timeout: 2500 });
+      } else {
+        setTimeout(initGa4Lazy, 1500);
+      }
+    }, { once: true });
+  }
+
+  var origBeforeSend = window.__matrixUmamiBeforeSend;
+  window.__matrixUmamiBeforeSend = function (type, payload) {
+    var result = typeof origBeforeSend === 'function' ? origBeforeSend(type, payload) : payload;
+    try {
+      if (result !== false && type === 'event' && payload && payload.name && isGa4Allowed() && typeof window.gtag === 'function') {
+        var evName = String(payload.name || '').trim();
+        if (evName === 'pacebowl_calculator_used' || evName === 'pacebowl_pdf_downloaded') {
+          window.gtag('event', evName, Object.assign({ transport_type: 'beacon' }, payload.data || {}));
+        }
+      }
+    } catch (_) {}
+    return result;
+  };
 })();
