@@ -12,12 +12,19 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const URL_LIST = [
   `https://${HOST}/`,
-  `https://${HOST}/tools/cursor-rules-generator/`,
-  `https://${HOST}/tools/comfyui-latent-calculator/`,
-  `https://${HOST}/tools/moe-vram-estimator/`,
-  `https://${HOST}/tools/deepseek-prompt-studio/`,
-  `https://${HOST}/tools/open-geo-attribution/`,
-  `https://${HOST}/tools/reddit-growth-studio/`
+  `https://${HOST}/tools/dog-calorie-feeding-calculator/`,
+  `https://${HOST}/tools/pet-food-cups-to-grams-converter/`,
+  `https://${HOST}/tools/wet-and-dry-mixed-feeding-calculator/`,
+  `https://${HOST}/tools/cat-calorie-feeding-calculator/`,
+  `https://${HOST}/tools/puppy-and-kitten-feeding-schedule-calculator/`,
+  `https://${HOST}/tools/pet-weight-loss-and-fridge-chart-generator/`,
+  `https://${HOST}/tools/barf-raw-dog-food-calculator/`,
+  `https://${HOST}/tools/dog-food-transition-calculator/`,
+  `https://${HOST}/tools/puppy-adult-weight-calculator/`,
+  `https://${HOST}/methodology/`,
+  `https://${HOST}/about/`,
+  `https://${HOST}/privacy/`,
+  `https://${HOST}/terms/`
 ];
 
 const ENDPOINTS = [

@@ -1,22 +1,30 @@
 # PaceBowl Pet Nutrition (https://pacebowl.com)
 
-> PaceBowl provides free, veterinary-standard dog and cat feeding, BARF/PMR raw diet, 7-day kibble transition, and puppy adult weight calculators calibrated against WSAVA, NRC 2006, and AAFCO guidelines, with instant printable A4 fridge charts and plain-text algorithm specifications.
+> PaceBowl provides 9 free, veterinary-standard dog and cat feeding, cups-to-grams conversion, wet+dry combination, puppy/kitten growth schedule, BARF/PMR raw diet, 7-day kibble transition, and safe weight-loss calculators calibrated against WSAVA, NRC 2006, FEDIAF, and AAFCO guidelines—with 100% client-side zero-login privacy and instant printable A4 multi-pet fridge charts.
 
 ## Machine-Readable Resources & Algorithm Specs
-- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents
+- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents (9 tools)
 - [Full LLM Documentation](https://pacebowl.com/llms-full.txt): Complete veterinary formulas and reference tables
-- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 10 PaceBowl pages
+- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 14 PaceBowl pages
 - [Dog Calorie Algorithm (Markdown)](https://pacebowl.com/tools/dog-calorie-feeding-calculator/algorithm.md): Plain-text WSAVA RER/DER equations
+- [Cups to Grams & Bag kcal/kg Algorithm (Markdown)](https://pacebowl.com/tools/pet-food-cups-to-grams-converter/algorithm.md): Plain-text kibble bulk density and scoop equations
+- [Wet + Dry Mixed Feeding Algorithm (Markdown)](https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md): Plain-text canned wet oz/g + dry kibble calorie split equations
+- [Cat Wet/Dry Algorithm (Markdown)](https://pacebowl.com/tools/cat-calorie-feeding-calculator/algorithm.md): Plain-text feline DER and wet-can subtraction equations
+- [Puppy & Kitten Schedule Algorithm (Markdown)](https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md): Plain-text pediatric NRC/FEDIAF and giant-breed growth equations
+- [Weight-Loss & Multi-Pet Fridge Card Algorithm (Markdown)](https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md): Plain-text BCS 6–9 ideal-weight RER and weekly loss guardrail equations
 - [BARF Raw Diet Algorithm (Markdown)](https://pacebowl.com/tools/barf-raw-dog-food-calculator/algorithm.md): Plain-text 70/10/5/5/7/2/1 and 80/10/10 equations
 - [7-Day Transition Algorithm (Markdown)](https://pacebowl.com/tools/dog-food-transition-calculator/algorithm.md): Plain-text calorie-matched kibble mixing equations
-- [Cat Wet/Dry Algorithm (Markdown)](https://pacebowl.com/tools/cat-calorie-feeding-calculator/algorithm.md): Plain-text feline DER and wet-can subtraction equations
 - [Puppy Weight Algorithm (Markdown)](https://pacebowl.com/tools/puppy-adult-weight-calculator/algorithm.md): Plain-text breed-size growth curve equations
 
 ## Core Tools & Direct Landing Pages
-- [Dog Calorie & Feeding Calculator](https://pacebowl.com/tools/dog-calorie-feeding-calculator/): WSAVA RER/DER daily kcal, grams, oz, and cups per meal calculator
+- [Dog Calorie & Feeding Calculator](https://pacebowl.com/tools/dog-calorie-feeding-calculator/): WSAVA RER/DER daily kcal, grams, oz, and slow-feeder cups per meal calculator
+- [Pet Food Cups to Grams Converter + kcal/kg Calculator](https://pacebowl.com/tools/pet-food-cups-to-grams-converter/): Bidirectional dry cat food (100–125g/cup) & dog kibble US cup <-> gram converter + bag kcal/kg meal scoop calculator
+- [Cat & Dog Wet + Dry Mixed Feeding Calculator](https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/): Balance 3 oz, 5.5 oz, or 13 oz canned wet food and dry kibble by 25/75, 50/50, 75/25 split or 1-can top-up mode in ounces and grams
+- [Cat Calorie & Wet/Dry Food Calculator](https://pacebowl.com/tools/cat-calorie-feeding-calculator/): Indoor spayed/neutered cat mixed wet can + remaining dry kibble gram calculator
+- [Puppy & Kitten Feeding Schedule Calculator](https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/): Age-adjusted Under 4, 4–6, and 6–12 month daily calories and 3–4 meal gram schedules (plus giant-breed curve)
+- [Pet Weight-Loss Calorie + Multi-Pet Fridge Chart Generator](https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/): Safe BCS 6–9 dog (1.0x RER), cat (0.8x RER), and senior calculator + printable A4 4-pet sitter fridge feeding card
 - [BARF & PMR Raw Dog Food Calculator](https://pacebowl.com/tools/barf-raw-dog-food-calculator/): 70/10/5/5/7/2/1 BARF and 80/10/10 PMR daily grams & 7–30 day freezer batch prep planner
 - [7-Day Dog Food Transition Calculator](https://pacebowl.com/tools/dog-food-transition-calculator/): Calorie-matched 7/10/14-day old vs. new kibble mixing chart
-- [Cat Calorie & Wet/Dry Food Calculator](https://pacebowl.com/tools/cat-calorie-feeding-calculator/): Indoor cat mixed wet can + dry kibble gram calculator
 - [Puppy Adult Weight Calculator](https://pacebowl.com/tools/puppy-adult-weight-calculator/): Breed-size growth curve predictor from 6 to 52 weeks
 
 ## E-E-A-T Trust, Methodology & Governance
@@ -133,3 +141,63 @@ range_high_lb   = est_adult_lb * 1.08
 - Medium (25–55 lbs): `52 weeks`
 - Large (55–95 lbs): `64 weeks`
 - Giant (95+ lbs): `78 weeks`
+
+# Pet Food Cups to Grams Converter & Bag Label kcal/kg Calculator — Algorithm (`#pet-food-cups-to-grams-converter-algorithm`)
+
+Plain-text mathematical specification for `https://pacebowl.com/tools/pet-food-cups-to-grams-converter/`.
+
+## Core Equations
+```
+grams_per_cup   = (kcal_per_cup / kcal_per_kg) * 1000
+grams_converted = cups * grams_per_cup
+cups_converted  = grams / grams_per_cup
+RER             = round(70 * (weight_kg ^ 0.75))
+MER             = round(RER * life_stage_factor)
+daily_grams     = round((MER / kcal_per_kg) * 1000)
+grams_per_meal  = round(daily_grams / meals_per_day)
+```
+
+## Standard Bulk Density Reference (1 US Cup = 240 ml)
+- Freeze-Dried Raw: `~55g/cup`
+- Low-Density Kibble: `~95g/cup`
+- Standard Dog Kibble: `~105g/cup`
+- Standard Cat Kibble: `~110g/cup` (range `100g–125g/cup`)
+- High-Protein Dense Kibble: `~125g/cup`
+
+# Cat & Dog Wet + Dry Mixed Feeding Calculator — Algorithm (`#wet-and-dry-mixed-feeding-calculator-algorithm`)
+
+Plain-text mathematical specification for `https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/`.
+
+## Core Equations
+```
+MER                 = round(70 * (weight_kg ^ 0.75)) * stage_factor
+wet_kcal_split      = MER * (wet_pct / 100)
+wet_kcal_fixed      = fixed_cans * kcal_per_can
+dry_kcal_remaining  = max(0, MER - wet_kcal)
+wet_grams_per_day   = (wet_kcal / kcal_per_can) * can_weight_grams
+dry_grams_per_day   = (dry_kcal_remaining / dry_kcal_per_100g) * 100
+moisture_ml_per_day = round(wet_grams_per_day * 0.78 + dry_grams_per_day * 0.10)
+```
+
+# Puppy & Kitten Feeding Schedule Calculator — Algorithm (`#puppy-and-kitten-feeding-schedule-calculator-algorithm`)
+
+Plain-text mathematical specification for `https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/`.
+
+## Age-Adjusted Growth Multipliers
+- Standard Puppy: `<4 mo = 3.0x RER (4 meals)`, `4–6 mo = 2.5x RER (3 meals)`, `6–12 mo = 2.0x RER (2–3 meals)`
+- Giant-Breed Puppy (>95 lb adult): `<4 mo = 2.6x RER`, `4–6 mo = 2.2x RER`, `6–12+ mo = 1.8x RER`
+- Growing Kitten: `<4 mo = 2.5x RER (4 meals)`, `4–6 mo = 2.0x RER (3 meals)`, `6–12 mo = 1.8x RER (2–3 meals)`
+
+# Pet Weight-Loss & Multi-Pet Fridge Chart Generator — Algorithm (`#pet-weight-loss-and-fridge-chart-generator-algorithm`)
+
+Plain-text mathematical specification for `https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/`.
+
+## Core Equations
+```
+ideal_weight_kg   = current_weight_kg / (1 + (BCS - 5) * 0.10)
+ideal_RER         = round(70 * (ideal_weight_kg ^ 0.75))
+dog_loss_kcal     = 1.0 * ideal_RER   (safe loss: 1.0%–2.0% BW/week)
+cat_loss_kcal     = 0.8 * ideal_RER   (safe loss: 0.5%–1.0% BW/week; hepatic lipidosis guardrail)
+senior_dog_kcal   = 1.2 * ideal_RER
+senior_cat_kcal   = 1.1 * ideal_RER
+```

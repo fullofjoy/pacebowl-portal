@@ -49,10 +49,11 @@ a:hover { text-decoration: underline; }
   font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
   background: var(--forest-soft); color: var(--forest); padding: 3px 8px; border-radius: 999px;
 }
-.pb-nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 600; }
+.pb-nav-links { display: flex; align-items: center; gap: 11px; font-size: 12.5px; font-weight: 600; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.pb-nav-links::-webkit-scrollbar { display: none; }
 .pb-nav-links a { color: var(--muted); white-space: nowrap; }
 .pb-nav-links a:hover, .pb-nav-links a.active { color: var(--forest); text-decoration: none; }
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   .pb-nav-links { display: none; }
 }
 
@@ -335,5 +336,143 @@ table.pb-table tr:nth-child(even) td { background: #FCFBF9; }
     white-space: normal;
     text-align: center;
     justify-content: center;
+  }
+}
+
+/* AEO Direct Answer Callout & Interactive Presets */
+.pb-aeo-answer {
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  background: #F2F9F5;
+  border: 1px solid #B7D8C5;
+  border-left: 4px solid var(--forest);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink) !important;
+  max-width: 860px;
+}
+.pb-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pb-chip {
+  appearance: none;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pb-chip:hover, .pb-chip.active {
+  background: var(--forest-soft);
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+/* Multi-Pet Printable A4 Fridge Card */
+.pb-pet-slot {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #FCFBF9;
+}
+.pb-pet-slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+}
+.pb-pet-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.pb-fridge-sheet {
+  background: #FFFFFF;
+  border: 2px solid var(--forest);
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 18px;
+}
+.pb-fridge-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 2px solid var(--forest);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.pb-fridge-check-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.pb-fridge-day {
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+  font-size: 11.5px;
+}
+.pb-fridge-day strong {
+  display: block;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+@media (max-width: 640px) {
+  .pb-fridge-check-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11.5pt;
+  }
+  .pb-header,
+  .pb-crumb,
+  .pb-hero,
+  .pb-slowfeeder-strip,
+  .pb-eeat,
+  .pb-footer,
+  .pb-no-print,
+  #pb-fb-trigger,
+  #pb-fb-modal {
+    display: none !important;
+  }
+  main.pb-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .pb-fridge-sheet {
+    border: 2px solid #1B4332 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    page-break-inside: avoid;
+  }
+  .pb-fridge-check-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
   }
 }

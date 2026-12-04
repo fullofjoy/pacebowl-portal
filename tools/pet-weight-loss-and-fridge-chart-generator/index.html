@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Weight-Loss Calorie + Multi-Pet Fridge Chart Generator</title>
+  <meta name="description" content="Calculate safe BCS 6-9 dog, cat, and senior weight-loss calories (0.8x-1.0x ideal RER) and print a free A4 multi-pet sitter fridge feeding card—zero signup.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/">
+  <link rel="alternate" type="application/json" href="https://pacebowl.com/.well-known/agent-skills/index.json" title="Agent Skills Index">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="author" content="PaceBowl Pet Nutrition Editorial Team">
+  <meta property="og:image:alt" content="PaceBowl Pet Weight-Loss Calorie Calculator and Multi-Pet Fridge Feeding Card Generator">
+  <link rel="alternate" type="text/markdown" href="https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md" title="Plain-Text Algorithm Specification">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="google-site-verification" content="p_5pqOozjilh_Db2M0Owy5AQCZHdlvAVFpxQ-Asdxcs">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaceBowl Pet Nutrition">
+  <meta property="og:title" content="Pet Weight-Loss Calorie + Multi-Pet Fridge Chart Generator">
+  <meta property="og:description" content="Calculate safe BCS 6-9 dog, cat, and senior weight-loss calories (0.8x-1.0x ideal RER) and print a free A4 multi-pet sitter fridge feeding card—zero signup.">
+  <meta property="og:url" content="https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/">
+  <meta property="og:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pet Weight-Loss Calorie + Multi-Pet Fridge Chart Generator">
+  <meta name="twitter:description" content="Calculate safe BCS 6-9 dog, cat, and senior weight-loss calories (0.8x-1.0x ideal RER) and print a free A4 multi-pet sitter fridge feeding card—zero signup.">
+  <meta name="twitter:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+
+  <link rel="stylesheet" href="/assets/css/pacebowl.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pacebowl.com/#organization",
+      "name": "PaceBowl Pet Nutrition",
+      "alternateName": "PaceBowl",
+      "slogan": "Precision Pet Portion & Slow-Feeding Calculators.",
+      "url": "https://pacebowl.com/",
+      "description": "PaceBowl Pet Nutrition provides free, veterinary-standard dog and cat feeding, BARF/PMR raw diet, cups-to-grams conversion, mixed wet/dry, and puppy/kitten growth calculators based on WSAVA, NRC 2006, and FEDIAF guidelines.",
+      "foundingDate": "2026",
+      "inLanguage": "en-US",
+      "areaServed": "Worldwide",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "sameAs": [
+        "https://github.com/fullofjoy",
+        "https://www.wikidata.org/wiki/Q144",
+        "https://www.wikidata.org/wiki/Q146",
+        "https://www.wikidata.org/wiki/Q38404",
+        "https://www.wikidata.org/wiki/Q170201"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "editorial and formula verification",
+          "url": "https://pacebowl.com/methodology/",
+          "availableLanguage": ["en"]
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pacebowl.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pet Weight-Loss & Multi-Pet Fridge Chart",
+          "item": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/#webapplication",
+      "name": "PaceBowl Pet Weight-Loss Calorie & Multi-Pet Sitter Fridge Chart Generator",
+      "url": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "browserRequirements": "Requires JavaScript",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "featureList": [
+        "WSAVA Body Condition Score (BCS 6/9 to 9/9) ideal target weight estimator",
+        "Safe 1.0x RER canine and 0.8x RER feline weight-loss calorie calculator with weekly 1%-2% loss guardrails",
+        "Low-burden senior dog (1.2x RER) and senior cat (1.1x RER) precision gram feeding mode",
+        "Printable A4 multi-pet household and pet sitter fridge feeding card for up to 4 pets with zero signup"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Owners of overweight or senior dogs and cats, multi-pet households, and pet sitters"
+      },
+      "publisher": {
+        "@id": "https://pacebowl.com/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Calculate Safe Pet Weight-Loss Grams and Print a Multi-Pet Fridge Card",
+      "totalTime": "PT2M",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "PaceBowl Weight-Loss & Multi-Pet Fridge Chart Generator"
+        }
+      ],
+      "supply": [
+        {
+          "@type": "HowToSupply",
+          "name": "Current pet weight and Body Condition Score (BCS 5/9 to 9/9)"
+        },
+        {
+          "@type": "HowToSupply",
+          "name": "Food bag kcal/kg and kcal/cup"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select Overweight Dog (1.0x), Overweight Cat (0.8x), or Senior Low-Impact mode",
+          "text": "Always base weight-loss calories on ideal target body weight rather than excess adipose weight."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter current weight and Body Condition Score (BCS 6/9-9/9)",
+          "text": "Each point above BCS 5/9 represents roughly 10% excess body fat; PaceBowl auto-estimates ideal weight or accepts your vet's target."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Sync up to 4 household pets into the Sitter Fridge Card builder",
+          "text": "Add AM/PM gram scoops, medication instructions, slow-feeder bowl assignments, and your veterinarian's phone number."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Print the single-page A4 Fridge Card or download as PDF",
+          "text": "Click Print A4 Card (clean @media print layout) or Download PDF—100% free in your browser with zero account signup."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do veterinarians calculate safe weight-loss calories for an overweight dog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AAHA and WSAVA guidelines calculate Resting Energy Requirement on ideal target weight—RER = 70 x (ideal_kg)^0.75—and feed 1.0x Ideal RER for canine weight loss, aiming for a safe 1% to 2% weekly body-weight reduction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must overweight cats lose weight slowly at 0.8x Ideal RER?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cutting a cat's calories too aggressively or fasting an overweight cat for even 48 hours can trigger fatal feline hepatic lipidosis (fatty liver disease). Safe feline weight loss starts at 0.8x Ideal RER and targets 0.5% to 1.0% weekly loss under veterinary guidance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should senior dogs and cats eat per meal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Healthy senior dogs (7+ years) typically maintain lean weight at 1.2x-1.3x RER, while senior cats (10+ years) average 1.1x RER (note: geriatric cats over 12 years may need more calories if muscle mass declines). Weighing meals in grams prevents gradual joint-stressing weight gain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the multi-pet sitter fridge feeding card private and free to print?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—100% free with zero account signup or subscription. Your pets' names, medication notes, and vet phone number stay exclusively inside your browser memory and print cleanly onto a single A4 or US Letter page."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+  (function () {
+    try {
+      var p = new URLSearchParams(window.location.search).get('umami_ignore');
+      if (p === '1') localStorage.setItem('umami.disabled', '1');
+      else if (p === '0') localStorage.removeItem('umami.disabled');
+    } catch (e) {}
+    window.__matrixUmamiBeforeSend = function (type, payload) {
+      try {
+        if (localStorage.getItem('umami.disabled') === '1') return false;
+        if (navigator.webdriver) return false;
+        if (/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent || '')) return false;
+        var h = window.location.hostname || '';
+        if (h === 'localhost' || h === '127.0.0.1' || /\.(pages\.dev|workers\.dev|instabox\.tech)$/i.test(h)) return false;
+      } catch (e) {}
+      return payload;
+    };
+  })();
+  </script>
+  <script defer src="https://umami-ruby-alpha-96.vercel.app/script.js" data-website-id="260de255-2ac2-4a9b-a17d-e4aec78f9ab1" data-domains="pacebowl.com,www.pacebowl.com" data-before-send="__matrixUmamiBeforeSend"></script>
+  <script defer src="/assets/js/pacebowl-math.js"></script>
+  <script defer src="/assets/js/pacebowl-pdf.js"></script>
+  <script defer src="/assets/js/pacebowl-feedback.js"></script>
+</head>
+<body>
+  <header class="pb-header">
+    <div class="pb-container pb-nav-inner">
+      <a href="/" class="pb-logo">
+        <span>🐾 PaceBowl</span>
+        <span class="pb-logo-badge">Pet Nutrition</span>
+      </a>
+      <nav class="pb-nav-links" aria-label="Primary Pet Calculators">
+        <a href="/tools/dog-calorie-feeding-calculator/" class="">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="active">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/" class="">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/" class="">Puppy Weight</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pb-container">
+
+    <nav class="pb-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Pet Weight-Loss &amp; Multi-Pet Fridge Chart</span></nav>
+    <section class="pb-hero">
+      <div class="pb-pill">🩺 BCS 6–9 Safe Weight Loss · Senior Precision Mode · 4-Pet Printable A4 Sitter Card</div>
+      <h1>Pet Weight-Loss Calorie Calculator &amp; Printable Multi-Pet Fridge Chart</h1>
+      <p class="pb-aeo-answer"><strong>Veterinarians calculate safe pet weight loss from ideal target weight—never current overweight mass—at `1.0× RER` for dogs and `0.8× RER` for indoor cats (`RER = 70 × ideal_kg^0.75`), targeting a safe `1% to 2%` weekly loss (`0.5%–1%` in cats to prevent hepatic lipidosis).</strong></p>
+    </section>
+
+    <aside class="pb-slowfeeder-strip" aria-label="Weight-loss slow-feeder satiety and zero-login privacy">
+      <div class="pb-slowfeeder-copy">
+        <strong>Helping an overweight or senior pet feel full on smaller portions?</strong>
+        <span>Serving gram-weighed meals in a slow-feeder or puzzle mat stretches mealtime 3×–5×—and our 4-pet A4 fridge card prints 100% locally with zero signup.</span>
+      </div>
+      <div class="pb-slowfeeder-actions">
+        <a href="#multi-pet-fridge-builder" class="pb-sf-btn pb-sf-btn-primary">Jump to 4-Pet Sitter Fridge Card &darr;</a>
+        <a href="/privacy/" class="pb-sf-btn pb-sf-btn-secondary">100% Client-Side Zero-Login Privacy &rarr;</a>
+      </div>
+    </aside>
+
+    <section class="pb-calc-grid pb-no-print" aria-label="Overweight and Senior Pet Weight-Loss Calorie Calculator">
+      <div class="pb-card">
+        <div class="pb-field">
+          <label for="wl-name">1. Pet Name &amp; Clinical Weight-Loss / Senior Mode</label>
+          <input id="wl-name" type="text" value="Barnaby" placeholder="e.g. Barnaby, Luna" style="margin-bottom:8px;">
+          <select id="wl-mode">
+            <option value="dog_loss_10" selected>Overweight Dog Safe Weight Loss (1.0× Ideal RER · 1–2%/wk)</option>
+            <option value="cat_loss_08">Overweight Indoor Cat Safe Weight Loss (0.8× Ideal RER · 0.5–1%/wk)</option>
+            <option value="dog_senior_12">Senior Dog Low-Impact Mobility Trim (1.2× Ideal RER · 7+ yrs)</option>
+            <option value="cat_senior_11">Senior Cat Low-Burden Precision Feeding (1.1× Ideal RER · 10+ yrs)</option>
+            <option value="dog_stubborn_08">Sedentary Dog Vet-Supervised Trim (0.8× Ideal RER)</option>
+          </select>
+        </div>
+
+        <div class="pb-field">
+          <label for="wl-current">2. Current Weight &amp; WSAVA Body Condition Score (BCS 5–9)</label>
+          <div class="pb-input-row" style="margin-bottom:8px;">
+            <input id="wl-current" type="number" min="2" max="250" step="0.5" value="60" aria-label="Current body weight">
+            <select id="wl-unit" style="max-width:95px;" aria-label="Weight unit">
+              <option value="lb" selected>lbs</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+          <select id="wl-bcs" aria-label="Body Condition Score">
+            <option value="5">BCS 5/9 — Already Ideal Lean Weight (Senior Maintenance)</option>
+            <option value="6">BCS 6/9 — Mildly Overweight (~10% Excess Fat)</option>
+            <option value="7" selected>BCS 7/9 — Heavy / Overweight (~20% Excess Fat)</option>
+            <option value="8">BCS 8/9 — Obese (~30% Excess Fat — Vet Check Advised)</option>
+            <option value="9">BCS 9/9 — Severely Obese (~40% Excess Fat — Vet Supervised)</option>
+          </select>
+        </div>
+
+        <div class="pb-field">
+          <label for="wl-ideal">3. Optional Vet-Confirmed Ideal Target Weight (Leave Blank for BCS Estimate)</label>
+          <input id="wl-ideal" type="number" min="0" max="220" step="0.5" value="" placeholder="Auto-calculated from BCS (e.g. 50.0 lbs)">
+        </div>
+
+        <div class="pb-field" style="margin-bottom:0;">
+          <label for="wl-kcal-kg">4. Diet Kibble Density (<code>kcal/kg</code>, <code>kcal/cup</code>) &amp; Meals/Day</label>
+          <div class="pb-input-row">
+            <input id="wl-kcal-kg" type="number" min="2200" max="5500" step="10" value="3400" aria-label="Food kcal per kg">
+            <input id="wl-kcal-cup" type="number" min="180" max="700" step="5" value="350" aria-label="Food kcal per cup">
+            <select id="wl-meals" style="max-width:125px;" aria-label="Meals per day">
+              <option value="2" selected>2× / day</option>
+              <option value="3">3× / day</option>
+              <option value="4">4× / day</option>
+            </select>
+          </div>
+          <div class="pb-hint">Weight-control dry foods typically range 3,000–3,450 kcal/kg (290–350 kcal/cup).</div>
+        </div>
+      </div>
+
+      <div class="pb-card pb-card-accent">
+        <div class="pb-kpi-grid">
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Ideal Target Weight</div>
+            <div class="pb-kpi-val" id="out-wl-ideal">50.0 lbs</div>
+            <div class="pb-kpi-sub" id="out-wl-excess">22.68 kg · Lose 10.0 lbs safely</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Safe Daily Calories</div>
+            <div class="pb-kpi-val" id="out-wl-kcal">727 kcal</div>
+            <div class="pb-kpi-sub" id="out-wl-rer">Ideal RER: 727 kcal (1.0×)</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Exact Portion Per Meal</div>
+            <div class="pb-kpi-val" id="out-wl-meal-g">107 g / meal</div>
+            <div class="pb-kpi-sub" id="out-wl-day-g">214 g/day · 1.04 cups/meal</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Safe Weekly Loss Guardrail</div>
+            <div class="pb-kpi-val" style="font-size:20px;" id="out-wl-rate">0.6–1.2 lb/wk</div>
+            <div class="pb-kpi-sub" id="out-wl-weeks">Est. 8–17 weeks · Max treats 73 kcal</div>
+          </div>
+        </div>
+        <div class="pb-notice" id="out-wl-guard">
+          <strong>Clinical Guardrail (Dog 1%–2%/wk):</strong> Never cut below 0.8× Ideal RER without veterinary bloodwork. Weigh meals on a digital gram scale so household members don&rsquo;t accidentally add 30% extra calories per scoop.
+        </div>
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="btn-wl-sync" class="pb-btn pb-btn-amber">➕ Send Calculated Portion to Multi-Pet Fridge Card Below &darr;</button>
+          <button type="button" id="btn-wl-pdf" class="pb-btn pb-btn-outline">📄 Download Single-Pet Weight-Loss Chart (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part B: Multi-Pet Household & Pet Sitter Printable A4 Fridge Card Builder -->
+    <section class="pb-section" id="multi-pet-fridge-builder" aria-label="Multi-Pet Household and Pet Sitter Printable A4 Fridge Card Builder">
+      <div class="pb-card pb-no-print">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Multi-Pet Household &amp; Pet Sitter Printable A4 Fridge Card (Up to 4 Pets)</h2>
+            <p style="margin:0; font-size:14px;">Stop double-feeding across spouses, kids, and pet sitters. Customize up to 4 pets with exact AM/PM gram scoops, senior meds, slow-feeder notes, and emergency vet info—100% browser-private with zero login.</p>
+          </div>
+          <button type="button" id="btn-add-pet" class="pb-btn pb-btn-outline" style="width:auto; padding:9px 14px;">+ Add Pet Slot (Max 4)</button>
+        </div>
+
+        <div class="pb-pet-slot-grid" style="margin-bottom:14px;">
+          <div class="pb-field" style="margin:0;">
+            <label for="fc-household">Household Title &amp; Meal Times</label>
+            <input id="fc-household" type="text" value="Household Pet Feeding Schedule · AM 7:30 / PM 6:00">
+          </div>
+          <div class="pb-field" style="margin:0;">
+            <label for="fc-vet">Veterinary Clinic &amp; Emergency Phone</label>
+            <input id="fc-vet" type="text" value="Primary Vet Clinic: ____________________ · Tel: (___) ___-____">
+          </div>
+          <div class="pb-field" style="margin:0;">
+            <label for="fc-owner">Owner / Sitter Notes &amp; Treat Rule</label>
+            <input id="fc-owner" type="text" value="Weigh dry food in grams (tare bowl first). Fresh water every meal.">
+          </div>
+        </div>
+
+        <div id="fc-slots-container"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;">
+          <button type="button" id="btn-print-a4" class="pb-btn pb-btn-primary" style="flex:1 1 260px;">🖨️ Print Clean A4 Fridge Card (window.print)</button>
+          <button type="button" id="btn-multi-pdf" class="pb-btn pb-btn-outline" style="flex:1 1 260px;">📄 Export Multi-Pet Fridge Card (PDF)</button>
+        </div>
+      </div>
+
+      <!-- Print-Ready Live A4 Fridge Card Sheet (Visible Preview + Sole Printed Element in @media print) -->
+      <div class="pb-fridge-sheet" id="pb-printable-fridge-card" aria-label="Printable A4 Multi-Pet Fridge Feeding Card Preview">
+        <div class="pb-fridge-banner">
+          <div>
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--forest);">🐾 PaceBowl Pet Nutrition · Printable A4 Sitter &amp; Family Fridge Card</div>
+            <div style="font-size:19px; font-weight:800; color:var(--ink); margin-top:2px;" id="pv-household">Household Pet Feeding Schedule · AM 7:30 / PM 6:00</div>
+          </div>
+          <div style="font-size:12px; color:var(--muted); text-align:right;">
+            <div id="pv-vet"><strong>Primary Vet Clinic:</strong> ____________________ · Tel: (___) ___-____</div>
+            <div>Zero-Error Digital Scale Protocol · <code>pacebowl.com</code></div>
+          </div>
+        </div>
+
+        <div class="pb-table-wrap" style="margin:0 0 12px;">
+          <table class="pb-table">
+            <thead>
+              <tr>
+                <th>Pet Name &amp; Type</th>
+                <th>Morning (AM) Portion</th>
+                <th>Evening (PM) / Midday</th>
+                <th>Daily Total</th>
+                <th>Meds, Bowl &amp; Slow-Feeder Notes</th>
+              </tr>
+            </thead>
+            <tbody id="pv-pets-tbody"></tbody>
+          </table>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--forest); margin-top:8px;">WEEKLY AM / PM FEEDING CHECK-OFF (INITIAL OR CHECK BOX AFTER FEEDING SO NOBODY DOUBLE-FEEDS)</div>
+        <div class="pb-fridge-check-grid" id="pv-week-grid"></div>
+        <div style="margin-top:12px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span id="pv-owner-note"><strong>Care Note:</strong> Weigh dry food in grams (tare bowl first). Fresh water every meal.</span>
+          <span><strong>Safety:</strong> Never fast cats; keep treats ≤10% of daily kcal.</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="pb-eeat" aria-label="Veterinary Standards Verification and E-E-A-T Notice">
+      <div class="pb-eeat-head">
+        <div class="pb-eeat-title-wrap">
+          <div class="pb-eeat-check" aria-hidden="true">✓</div>
+          <div>
+            <div class="pb-eeat-badges">
+              <span class="pb-eeat-kicker">Verified Veterinary Weight-Management Compliance</span>
+              <span class="pb-eeat-pill">AAHA · WSAVA BCS · NRC 2006</span>
+            </div>
+            <p class="pb-eeat-meta">Formula audited &amp; unit-tested: <strong>December 2026</strong> by <a href="/methodology/"><strong>PaceBowl Pet Nutrition Editorial Board</strong></a></p>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="pb-eeat-action" onclick="var b=document.getElementById('pb-fb-trigger');if(b)b.click();">Report Formula Variance ✉</button>
+        </div>
+      </div>
+      <div class="pb-eeat-grid">
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">📐</span>
+          <div>
+            <strong>Ideal-Weight RER Standard</strong>
+            <span>Calibrated against <b>AAHA Weight Management Guidelines</b> and the <b>WSAVA 9-Point Body Condition Score</b> system (~10% excess fat per unit above 5/9).</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🩺</span>
+          <div>
+            <strong>Hepatic Lipidosis Guardrail</strong>
+            <span>Overweight cats must never be crash-dieted below <b>0.8× Ideal RER</b> or fasted—gradual 0.5%–1.0% weekly fat loss protects feline liver function.</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <strong>Zero-Signup Household Privacy</strong>
+            <span>Pet names, meds, and vet phone numbers stay 100% inside your browser. Inspect <a href="/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md">algorithm.md</a> or our <a href="/methodology/">full methodology</a>.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="pb-section pb-no-print" aria-label="Step-by-step guide and mathematical formula">
+      <div class="pb-card">
+        <h2>How Do Veterinarians Calculate Safe Dog &amp; Cat Weight-Loss Portions?</h2>
+        <ol class="pb-steps">
+          <li class="pb-step">
+            <span class="pb-step-num">1</span>
+            <div><h3>Score Body Condition (BCS 1–9) to find Ideal Weight</h3><p>At BCS 5/9, ribs are easily felt without pressing and the waist tapers from above. BCS 7/9 indicates ~20% excess fat (a 60 lb dog has a ~50 lb ideal target weight).</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">2</span>
+            <div><h3>Compute RER strictly on Ideal Target Weight</h3><p>Feeding for current overweight mass perpetuates obesity because fat tissue is metabolically inactive. Apply <code>1.0× Ideal RER</code> for dogs and <code>0.8× Ideal RER</code> for indoor cats.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">3</span>
+            <div><h3>Switch to high-protein, high-fiber weight diet if needed</h3><p>If kibble volume drops more than 25% below normal, ask your veterinarian about a therapeutic satiety diet (≥28%–35% protein per 1,000 kcal) so lean muscle mass stays protected during fat loss.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">4</span>
+            <div><h3>Post the A4 Fridge Card to eliminate accidental extra scoops</h3><p>In multi-person homes, unlogged treats and second breakfasts derail 70% of pet diets. Check off AM and PM boxes right on the refrigerator.</p></div>
+          </li>
+        </ol>
+        <h3>Exact Weight-Loss Formula &amp; Worked Example</h3>
+        <pre class="pb-formula-box"><code>Ideal Weight (kg)   = Current Weight (kg) / (1 + (BCS - 5) * 0.10)
+Ideal RER (kcal)    = round(70 * (Ideal Weight_kg ^ 0.75))
+Dog Loss Target     = 1.0 * Ideal RER   (Safe rate: 1.0% - 2.0% BW / week)
+Cat Loss Target     = 0.8 * Ideal RER   (Safe rate: 0.5% - 1.0% BW / week)
+Daily Grams (g/day) = round((Target kcal / food_kcal_per_kg) * 1000)</code></pre>
+        <p><strong>Worked Example:</strong> Barnaby, a 60 lb (27.22 kg) indoor Labrador scored at BCS 7/9 (~20% overweight), has an Ideal Target Weight of <strong>50.0 lbs (22.68 kg)</strong>. His Ideal RER is <strong>727 kcal/day</strong>. At 1.0× Ideal RER using a 3,400 kcal/kg weight-management kibble, he eats <strong>214 g/day (107 g AM + 107 g PM)</strong> and safely loses 0.6 to 1.2 lbs per week.</p>
+        <a class="pb-md-link" href="/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md">📄 Read Machine-Readable Algorithm Specification (algorithm.md)</a>
+      </div>
+    </section>
+
+    <section class="pb-section pb-no-print">
+      <h2>Safe Overweight &amp; Senior Pet Calorie &amp; Gram Reference Table</h2>
+      <div class="pb-card pb-table-wrap">
+        <table class="pb-table">
+          <thead>
+            <tr>
+              <th>Current Weight &amp; BCS</th>
+              <th>Est. Ideal Weight</th>
+              <th>Safe Target Calories</th>
+              <th>Daily Grams (3,400 kcal/kg)</th>
+              <th>Safe Weekly Loss Band</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cat · 13 lb (BCS 7/9)</strong></td><td>10.8 lb (4.9 kg)</td><td>185 kcal/day (0.8× RER)</td><td>54 g/day (27g × 2)</td><td>0.07 – 0.13 lb / week</td></tr>
+            <tr><td><strong>Cat · 16 lb (BCS 8/9)</strong></td><td>12.3 lb (5.6 kg)</td><td>204 kcal/day (0.8× RER)</td><td>60 g/day (30g × 2)</td><td>0.08 – 0.16 lb / week</td></tr>
+            <tr><td><strong>Senior Cat · 10 lb (BCS 5/9)</strong></td><td>10.0 lb (4.5 kg)</td><td>240 kcal/day (1.1× RER)</td><td>71 g/day (35g × 2)</td><td>Lean senior maintenance</td></tr>
+            <tr><td><strong>Dog · 24 lb (BCS 7/9)</strong></td><td>20.0 lb (9.1 kg)</td><td>366 kcal/day (1.0× RER)</td><td>108 g/day (54g × 2)</td><td>0.24 – 0.48 lb / week</td></tr>
+            <tr><td><strong>Dog · 42 lb (BCS 7/9)</strong></td><td>35.0 lb (15.9 kg)</td><td>558 kcal/day (1.0× RER)</td><td>164 g/day (82g × 2)</td><td>0.42 – 0.84 lb / week</td></tr>
+            <tr><td><strong>Dog · 60 lb (BCS 7/9)</strong></td><td>50.0 lb (22.7 kg)</td><td>727 kcal/day (1.0× RER)</td><td>214 g/day (107g × 2)</td><td>0.60 – 1.20 lb / week</td></tr>
+            <tr><td><strong>Dog · 90 lb (BCS 8/9)</strong></td><td>69.2 lb (31.4 kg)</td><td>928 kcal/day (1.0× RER)</td><td>273 g/day (137g × 2)</td><td>0.90 – 1.80 lb / week</td></tr>
+            <tr><td><strong>Senior Dog · 50 lb (BCS 5/9)</strong></td><td>50.0 lb (22.7 kg)</td><td>872 kcal/day (1.2× RER)</td><td>256 g/day (128g × 2)</td><td>Lean senior mobility guard</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pb-section pb-no-print">
+      <h2>Frequently Asked Questions</h2>
+      <div class="pb-card">
+        <div class="pb-faq-item">
+          <h3>How do veterinarians calculate safe weight-loss calories for an overweight dog?</h3>
+          <p><strong>AAHA and WSAVA guidelines calculate Resting Energy Requirement on ideal target weight—RER = 70 &times; (ideal_kg)^0.75—and feed 1.0&times; Ideal RER for canine weight loss, aiming for a safe 1% to 2% weekly body-weight reduction.</strong></p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>Why must overweight cats lose weight slowly at 0.8&times; Ideal RER?</h3>
+          <p><strong>Cutting a cat's calories too aggressively or fasting an overweight cat for even 48 hours can trigger fatal feline hepatic lipidosis (fatty liver disease).</strong> Safe feline weight loss starts at 0.8&times; Ideal RER and targets 0.5% to 1.0% weekly loss under veterinary guidance.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>How much should senior dogs and cats eat per meal?</h3>
+          <p><strong>Healthy senior dogs (7+ years) typically maintain lean weight at 1.2&times;–1.3&times; RER, while senior cats (10+ years) average 1.1&times; RER (note: geriatric cats over 12 years may need more calories if muscle mass declines).</strong> Weighing meals in grams prevents gradual joint-stressing weight gain.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>Is the multi-pet sitter fridge feeding card private and free to print?</h3>
+          <p><strong>Yes—100% free with zero account signup or subscription.</strong> Your pets' names, medication notes, and vet phone number stay exclusively inside your browser memory and print cleanly onto a single A4 or US Letter page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-section pb-no-print" aria-label="More Pet Feeding Calculators">
+      <h2>Explore More PaceBowl Pet Nutrition Calculators</h2>
+      <div class="pb-tools-grid">
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">⚖️</div>
+            <h3>Pet Food Cups to Grams Converter</h3>
+            <p>Convert 1 cup of cat or dog kibble into grams and decode bag kcal/kg labels into meal scoops.</p>
+          </div>
+          <span class="pb-tool-cta">Open Converter &rarr;</span>
+        </a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🥫</div>
+            <h3>Wet + Dry Mixed Feeding Calculator</h3>
+            <p>Balance 3 oz, 5.5 oz, or 13 oz canned wet food and dry kibble by custom calorie split or 1-can top-up.</p>
+          </div>
+          <span class="pb-tool-cta">Open Mixed Calculator &rarr;</span>
+        </a>
+        <a href="/tools/dog-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐕</div>
+            <h3>Dog Calorie &amp; Feeding Calculator</h3>
+            <p>Calculate exact daily kcal, grams, and cups using WSAVA RER/DER formulas.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐈</div>
+            <h3>Cat Wet &amp; Dry Feeding Calculator</h3>
+            <p>Balance daily wet cans with exact remaining dry kibble grams for indoor cats.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐾</div>
+            <h3>Puppy &amp; Kitten Feeding Schedule</h3>
+            <p>Age-adjusted 3.0×, 2.5×, and 2.0× RER daily calorie and 3–4 meal gram charts for growing pets.</p>
+          </div>
+          <span class="pb-tool-cta">Open Growth Schedule &rarr;</span>
+        </a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🥩</div>
+            <h3>BARF Raw Dog Food Calculator</h3>
+            <p>Split 70/10/5/5/7/2/1 BARF or 80/10/10 PMR raw meals into daily grams &amp; batch lbs.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-footer">
+    <div class="pb-container pb-footer-inner">
+      <div>
+        <strong>PaceBowl Pet Nutrition Studio</strong> · Operated by Aeterna Paws Memorials LLC (Wyoming, USA) · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
+      </div>
+      <div class="pb-footer-links">
+        <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/">Puppy Weight</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:support@pacebowl.com">support@pacebowl.com</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var petSlots = [
+        {
+          name: 'Barnaby (Dog · Weight Loss)',
+          am: '107 g dry kibble (1.04 cup)',
+          pm: '107 g dry kibble (1.04 cup)',
+          total: '214 g / day (727 kcal)',
+          notes: 'Medium maze slow-feeder; 1 joint chew AM'
+        },
+        {
+          name: 'Mochi (Indoor Cat · Senior)',
+          am: '1/2 3oz wet can + 18 g dry',
+          pm: '1/2 3oz wet can + 18 g dry',
+          total: '1 can + 36 g dry (240 kcal)',
+          notes: 'Wide shallow whisker dish; separate from dog'
+        }
+      ];
+
+      function renderSlotsEditor() {
+        var box = document.getElementById('fc-slots-container');
+        box.innerHTML = petSlots.map(function (p, idx) {
+          var rmBtn = petSlots.length > 1
+            ? '<button type="button" class="pb-eeat-action" data-rm="' + idx + '">Remove Pet ✕</button>'
+            : '';
+          return '<div class="pb-pet-slot">' +
+            '<div class="pb-pet-slot-head"><span>Pet #' + (idx + 1) + ' Fridge Row</span>' + rmBtn + '</div>' +
+            '<div class="pb-pet-slot-grid">' +
+              '<div class="pb-field" style="margin:0;"><label>Pet Name &amp; Species</label><input type="text" data-idx="' + idx + '" data-k="name" value="' + esc(p.name) + '"></div>' +
+              '<div class="pb-field" style="margin:0;"><label>Morning (AM) Gram Scoop</label><input type="text" data-idx="' + idx + '" data-k="am" value="' + esc(p.am) + '"></div>' +
+              '<div class="pb-field" style="margin:0;"><label>Evening (PM) Gram Scoop</label><input type="text" data-idx="' + idx + '" data-k="pm" value="' + esc(p.pm) + '"></div>' +
+              '<div class="pb-field" style="margin:0;"><label>Daily Total</label><input type="text" data-idx="' + idx + '" data-k="total" value="' + esc(p.total) + '"></div>' +
+              '<div class="pb-field" style="margin:0; grid-column: 1 / -1;"><label>Medication, Supplement &amp; Slow-Feeder Bowl Notes</label><input type="text" data-idx="' + idx + '" data-k="notes" value="' + esc(p.notes) + '"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        box.querySelectorAll('input[data-idx]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var i = parseInt(inp.getAttribute('data-idx'), 10);
+            var k = inp.getAttribute('data-k');
+            if (petSlots[i]) petSlots[i][k] = inp.value;
+            renderPreviewSheet();
+          });
+        });
+        box.querySelectorAll('button[data-rm]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = parseInt(btn.getAttribute('data-rm'), 10);
+            petSlots.splice(i, 1);
+            renderSlotsEditor();
+            renderPreviewSheet();
+          });
+        });
+        document.getElementById('btn-add-pet').style.display = petSlots.length >= 4 ? 'none' : 'inline-flex';
+      }
+
+      function renderPreviewSheet() {
+        document.getElementById('pv-household').textContent = document.getElementById('fc-household').value || 'Household Pet Feeding Schedule';
+        document.getElementById('pv-vet').textContent = document.getElementById('fc-vet').value || '';
+        document.getElementById('pv-owner-note').textContent = 'Care Note: ' + (document.getElementById('fc-owner').value || '');
+
+        document.getElementById('pv-pets-tbody').innerHTML = petSlots.map(function (p) {
+          return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.am) + '</td><td>' + esc(p.pm) +
+            '</td><td>' + esc(p.total) + '</td><td>' + esc(p.notes) + '</td></tr>';
+        }).join('');
+
+        var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        document.getElementById('pv-week-grid').innerHTML = days.map(function (d) {
+          var checks = petSlots.map(function (p, i) {
+            var shortName = (p.name || ('P' + (i + 1))).split(' ')[0].slice(0, 8);
+            return '<div style="margin-top:3px;">' + esc(shortName) + ': ☐AM ☐PM</div>';
+          }).join('');
+          return '<div class="pb-fridge-day"><strong>' + d + '</strong>' + checks + '</div>';
+        }).join('');
+      }
+
+      function runCalc() {
+        if (!window.PaceBowlMath) return;
+        var r = window.PaceBowlMath.calcWeightLossPlan({
+          mode: document.getElementById('wl-mode').value,
+          currentWeight: document.getElementById('wl-current').value,
+          unit: document.getElementById('wl-unit').value,
+          bcs: document.getElementById('wl-bcs').value,
+          customIdealWeight: document.getElementById('wl-ideal').value,
+          kcalPerKg: document.getElementById('wl-kcal-kg').value,
+          kcalPerCup: document.getElementById('wl-kcal-cup').value,
+          meals: document.getElementById('wl-meals').value
+        });
+
+        var uLabel = document.getElementById('wl-unit').value === 'kg' ? 'kg' : 'lbs';
+        var idealDisp = uLabel === 'kg' ? r.idealKg + ' kg' : r.idealLb + ' lbs';
+        var excessDisp = r.excessLb > 0.2
+          ? (uLabel === 'kg' ? r.idealLb + ' lbs · Lose ' + r.excessKg + ' kg safely' : r.idealKg + ' kg · Lose ' + r.excessLb + ' lbs safely')
+          : 'At lean ideal maintenance weight';
+
+        document.getElementById('out-wl-ideal').textContent = idealDisp;
+        document.getElementById('out-wl-excess').textContent = excessDisp;
+        document.getElementById('out-wl-kcal').textContent = r.targetKcal.toLocaleString() + ' kcal';
+        document.getElementById('out-wl-rer').textContent = 'Ideal RER: ' + r.idealRer + ' kcal (' + r.factor + '×)';
+        document.getElementById('out-wl-meal-g').textContent = r.gramsPerMeal + ' g / meal';
+        document.getElementById('out-wl-day-g').textContent = r.dailyGrams + ' g/day · ' + r.cupsPerMeal + ' cups/meal (' + r.meals + '×)';
+
+        if (r.wkMaxPct > 0.5 && r.excessLb > 0.2) {
+          document.getElementById('out-wl-rate').textContent = r.wkMinLb + '–' + r.wkMaxLb + ' lb/wk';
+          document.getElementById('out-wl-weeks').textContent = 'Est. ' + r.estWeeksLow + '–' + r.estWeeksHigh + ' wks · Max treats ' + r.treatCapKcal + ' kcal';
+        } else {
+          document.getElementById('out-wl-rate').textContent = 'Lean Senior Guard';
+          document.getElementById('out-wl-weeks').textContent = 'Weigh monthly · Max treats ' + r.treatCapKcal + ' kcal';
+        }
+
+        var g = document.getElementById('out-wl-guard');
+        if (r.species === 'Cat') {
+          g.innerHTML = '<strong>Feline Hepatic Lipidosis Guardrail (0.5%–1.0%/wk):</strong> Never fast an overweight cat or cut below 0.8× Ideal RER without veterinary supervision. Ensure your cat eats every day during diet changes.';
+        } else {
+          g.innerHTML = '<strong>Canine Safe Trim Guardrail (' + r.wkMinPct + '%–' + r.wkMaxPct + '%/wk):</strong> Weigh meals in grams (' + r.gramsPerMeal + ' g × ' + r.meals + ' meals/day) and re-weigh every 2 weeks.';
+        }
+        window.__lastWl = r;
+      }
+
+      ['wl-name', 'wl-mode', 'wl-current', 'wl-unit', 'wl-bcs', 'wl-ideal', 'wl-kcal-kg', 'wl-kcal-cup', 'wl-meals'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', runCalc);
+        document.getElementById(id).addEventListener('change', runCalc);
+      });
+
+      ['fc-household', 'fc-vet', 'fc-owner'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', renderPreviewSheet);
+      });
+
+      document.getElementById('btn-wl-sync').addEventListener('click', function () {
+        var r = window.__lastWl;
+        if (!r) return;
+        var pName = (document.getElementById('wl-name').value || 'My Pet').trim();
+        var slotObj = {
+          name: pName + ' (' + r.species + ' · ' + r.factor + 'x RER)',
+          am: r.gramsPerMeal + ' g kibble (' + r.cupsPerMeal + ' cup)',
+          pm: r.gramsPerMeal + ' g kibble (' + r.cupsPerMeal + ' cup)',
+          total: r.dailyGrams + ' g / day (' + r.targetKcal + ' kcal)',
+          notes: 'Slow-feeder bowl; max treats ' + r.treatCapKcal + ' kcal/day'
+        };
+        if (petSlots.length < 4 && petSlots[0] && petSlots[0].name.indexOf(pName) !== 0) {
+          petSlots.unshift(slotObj);
+          if (petSlots.length > 4) petSlots.pop();
+        } else {
+          petSlots[0] = slotObj;
+        }
+        renderSlotsEditor();
+        renderPreviewSheet();
+        document.getElementById('multi-pet-fridge-builder').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-add-pet').addEventListener('click', function () {
+        if (petSlots.length >= 4) return;
+        petSlots.push({
+          name: 'Pet #' + (petSlots.length + 1) + ' (Dog / Cat)',
+          am: '60 g dry kibble',
+          pm: '60 g dry kibble',
+          total: '120 g / day',
+          notes: 'Slow-feeder bowl; fresh water'
+        });
+        renderSlotsEditor();
+        renderPreviewSheet();
+      });
+
+      document.getElementById('btn-print-a4').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('btn-wl-pdf').addEventListener('click', function () {
+        var r = window.__lastWl;
+        if (!r || !window.PaceBowlPdf) return;
+        var pName = (document.getElementById('wl-name').value || 'My Pet').trim();
+        var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        window.PaceBowlPdf.downloadFeedingChartPdf({
+          title: pName + ' - Safe Weight-Loss & Senior Feeding Plan (' + r.targetKcal + ' kcal/day)',
+          filename: 'PaceBowl-Weight-Loss-Plan-' + pName.replace(/\s+/g, '-') + '.pdf',
+          summaryRows: [
+            ['Pet & Clinical Mode:', pName + ' | ' + r.modeLabel],
+            ['Current vs Ideal Weight:', r.currentLb + ' lbs -> Ideal ' + r.idealLb + ' lbs (' + r.idealKg + ' kg | BCS ' + r.bcs + '/9)'],
+            ['Daily Calorie Target:', r.targetKcal + ' kcal/day (Ideal RER ' + r.idealRer + ' kcal x ' + r.factor + ')'],
+            ['Exact Gram Portion:', r.gramsPerMeal + ' g (' + r.cupsPerMeal + ' cup) x ' + r.meals + ' meals = ' + r.dailyGrams + ' g/day']
+          ],
+          tableTitle: 'WEEKLY DIGITAL SCALE WEIGHT-LOSS TRACKER',
+          tableHeaders: ['Day', 'Grams / Meal', 'Cups / Meal', 'Daily Total', 'Fed'],
+          tableRows: days.map(function (d) {
+            return [d, r.gramsPerMeal + ' g', r.cupsPerMeal + ' c', r.dailyGrams + ' g', ''];
+          }),
+          checkboxes: true
+        });
+      });
+
+      document.getElementById('btn-multi-pdf').addEventListener('click', function () {
+        if (!window.PaceBowlPdf) return;
+        window.PaceBowlPdf.downloadFeedingChartPdf({
+          title: document.getElementById('fc-household').value || 'Multi-Pet Household Fridge Feeding Card',
+          subtitle: 'MULTI-PET HOUSEHOLD & PET SITTER A4 FRIDGE FEEDING CARD',
+          filename: 'PaceBowl-Multi-Pet-Fridge-Card.pdf',
+          summaryRows: [
+            ['Household Pets:', petSlots.length + ' Pet(s) Configured (Weigh Dry Food in Grams)'],
+            ['Emergency Vet:', document.getElementById('fc-vet').value || 'See posted clinic card'],
+            ['Care Instructions:', document.getElementById('fc-owner').value || 'Check off AM and PM meals']
+          ],
+          tableTitle: 'DAILY MULTI-PET PORTION & MEDICATION SCHEDULE',
+          tableHeaders: ['Pet', 'AM Portion', 'PM Portion', 'Notes / Meds', 'Fed'],
+          tableRows: petSlots.map(function (p) {
+            return [p.name.slice(0, 22), p.am.slice(0, 22), p.pm.slice(0, 22), p.notes.slice(0, 26), ''];
+          }),
+          checkboxes: true,
+          notes: [
+            'Check off AM or PM immediately after feeding so family members and sitters never double-feed.',
+            'Zero-out (tare) each pet bowl on the digital gram scale before pouring kibble.',
+            'Never fast cats; call the emergency vet if a cat refuses food for >24 hours.'
+          ]
+        });
+      });
+
+      renderSlotsEditor();
+      renderPreviewSheet();
+      window.addEventListener('DOMContentLoaded', runCalc);
+      setTimeout(runCalc, 120);
+    })();
+  </script>
+</body>
+</html>

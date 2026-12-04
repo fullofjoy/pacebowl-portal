@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PaceBowl — Free Dog & Cat Feeding & Diet Calculators</title>
-  <meta name="description" content="Free veterinary-standard dog calorie, BARF 80/10/10 raw diet, 7-day food transition, cat wet/dry, and puppy weight calculators with printable A4 fridge charts.">
+  <meta name="description" content="Free veterinary-standard dog and cat calorie, cups-to-grams, mixed wet/dry, puppy/kitten schedule, BARF raw, and weight-loss calculators with A4 fridge charts.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://pacebowl.com/">
   <link rel="alternate" type="application/json" href="https://pacebowl.com/.well-known/agent-skills/index.json" title="Agent Skills Index">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PaceBowl Pet Nutrition">
   <meta property="og:title" content="PaceBowl — Free Dog & Cat Feeding & Diet Calculators">
-  <meta property="og:description" content="Free veterinary-standard dog calorie, BARF 80/10/10 raw diet, 7-day food transition, cat wet/dry, and puppy weight calculators with printable A4 fridge charts.">
+  <meta property="og:description" content="Free veterinary-standard dog and cat calorie, cups-to-grams, mixed wet/dry, puppy/kitten schedule, BARF raw, and weight-loss calculators with A4 fridge charts.">
   <meta property="og:url" content="https://pacebowl.com/">
   <meta property="og:image" content="https://pacebowl.com/assets/og-pacebowl.png">
   <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PaceBowl — Free Dog & Cat Feeding & Diet Calculators">
-  <meta name="twitter:description" content="Free veterinary-standard dog calorie, BARF 80/10/10 raw diet, 7-day food transition, cat wet/dry, and puppy weight calculators with printable A4 fridge charts.">
+  <meta name="twitter:description" content="Free veterinary-standard dog and cat calorie, cups-to-grams, mixed wet/dry, puppy/kitten schedule, BARF raw, and weight-loss calculators with A4 fridge charts.">
   <meta name="twitter:image" content="https://pacebowl.com/assets/og-pacebowl.png">
 
   <link rel="stylesheet" href="/assets/css/pacebowl.css">
@@ -86,10 +86,26 @@
       "@id": "https://pacebowl.com/#website",
       "url": "https://pacebowl.com/",
       "name": "PaceBowl Pet Nutrition",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-04",
       "publisher": {
         "@id": "https://pacebowl.com/#organization"
       }
+    },
+    {
+      "@type": "ItemList",
+      "name": "PaceBowl Free Veterinary Pet Nutrition Calculators",
+      "numberOfItems": 9,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Dog Calorie & Feeding Calculator", "url": "https://pacebowl.com/tools/dog-calorie-feeding-calculator/" },
+        { "@type": "ListItem", "position": 2, "name": "Pet Food Cups to Grams Converter & Bag kcal/kg Calculator", "url": "https://pacebowl.com/tools/pet-food-cups-to-grams-converter/" },
+        { "@type": "ListItem", "position": 3, "name": "Cat & Dog Wet + Dry Mixed Feeding Calculator", "url": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/" },
+        { "@type": "ListItem", "position": 4, "name": "Cat Calorie & Wet/Dry Food Calculator", "url": "https://pacebowl.com/tools/cat-calorie-feeding-calculator/" },
+        { "@type": "ListItem", "position": 5, "name": "Puppy & Kitten Age-Adjusted Feeding Schedule Calculator", "url": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/" },
+        { "@type": "ListItem", "position": 6, "name": "Pet Weight-Loss Calorie & Multi-Pet Fridge Chart Generator", "url": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/" },
+        { "@type": "ListItem", "position": 7, "name": "BARF & PMR 80/10/10 Raw Dog Food Calculator", "url": "https://pacebowl.com/tools/barf-raw-dog-food-calculator/" },
+        { "@type": "ListItem", "position": 8, "name": "7-Day Dog Food Transition Calculator", "url": "https://pacebowl.com/tools/dog-food-transition-calculator/" },
+        { "@type": "ListItem", "position": 9, "name": "Puppy Adult Weight Predictor", "url": "https://pacebowl.com/tools/puppy-adult-weight-calculator/" }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -164,9 +180,13 @@
       </a>
       <nav class="pb-nav-links" aria-label="Primary Pet Calculators">
         <a href="/tools/dog-calorie-feeding-calculator/" class="">Dog Calories</a>
-        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw Diet</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw</a>
         <a href="/tools/dog-food-transition-calculator/" class="">7-Day Transition</a>
-        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet & Dry</a>
         <a href="/tools/puppy-adult-weight-calculator/" class="">Puppy Weight</a>
       </nav>
     </div>
@@ -201,6 +221,46 @@
           </div>
           <span class="pb-tool-cta">Calculate Dog Portions &rarr;</span>
         </a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="pb-tool-card">
+          <div>
+            <div style="font-size:28px;">⚖️</div>
+            <h3>Pet Food Cups to Grams + kcal/kg</h3>
+            <p>Convert 1 US cup (240 ml) of dry cat food (100–125g) or dog kibble into grams, and turn bag kcal/kg + kcal/cup labels into exact meal scoops.</p>
+          </div>
+          <span class="pb-tool-cta">Convert Cups &harr; Grams &rarr;</span>
+        </a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:28px;">🥫</div>
+            <h3>Cat &amp; Dog Wet + Dry Mixed Calculator</h3>
+            <p>Balance 3 oz, 5.5 oz, or 13 oz canned wet food with dry kibble by 25/75, 50/50, 75/25 split or &ldquo;1 can + top up rest with kibble&rdquo; mode.</p>
+          </div>
+          <span class="pb-tool-cta">Balance Wet + Dry Meals &rarr;</span>
+        </a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:28px;">🐈</div>
+            <h3>Cat Wet &amp; Dry Feeding Calculator</h3>
+            <p>Prevent indoor cat obesity by subtracting daily wet cans (e.g. 85 kcal per 3 oz can) from daily DER to find exact remaining dry kibble grams.</p>
+          </div>
+          <span class="pb-tool-cta">Calculate Cat Portions &rarr;</span>
+        </a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:28px;">🐾</div>
+            <h3>Puppy &amp; Kitten Feeding Schedule</h3>
+            <p>Age-adjusted daily calories and 3–4 meal gram charts for Under 4, 4–6, and 6–12 months—including a controlled giant-breed puppy curve.</p>
+          </div>
+          <span class="pb-tool-cta">Build Growth Schedule &rarr;</span>
+        </a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:28px;">📋</div>
+            <h3>Weight-Loss + 4-Pet Sitter Fridge Card</h3>
+            <p>Safe BCS 6–9 ideal-weight RER weight-loss &amp; senior calculator plus a clean printable A4 multi-pet fridge card for sitters and families.</p>
+          </div>
+          <span class="pb-tool-cta">Print Fridge Card &rarr;</span>
+        </a>
         <a href="/tools/barf-raw-dog-food-calculator/" class="pb-tool-card">
           <div>
             <div style="font-size:28px;">🥩</div>
@@ -216,14 +276,6 @@
             <p>Calorie-matched 7-day, 10-day, or 14-day mixing schedule (75/25 to 100%) that prevents diarrhea and adjusts for different kibble kcal/cup densities.</p>
           </div>
           <span class="pb-tool-cta">Build Mixing Chart &rarr;</span>
-        </a>
-        <a href="/tools/cat-calorie-feeding-calculator/" class="pb-tool-card">
-          <div>
-            <div style="font-size:28px;">🐈</div>
-            <h3>Cat Wet &amp; Dry Feeding Calculator</h3>
-            <p>Prevent indoor cat obesity by subtracting daily wet cans (e.g. 85 kcal per 3 oz can) from daily DER to find exact remaining dry kibble grams.</p>
-          </div>
-          <span class="pb-tool-cta">Calculate Cat Portions &rarr;</span>
         </a>
         <a href="/tools/puppy-adult-weight-calculator/" class="pb-tool-card">
           <div>
@@ -272,7 +324,7 @@
               <span class="pb-eeat-kicker">Verified Veterinary Nutrition Compliance</span>
               <span class="pb-eeat-pill">E-E-A-T Calibrated</span>
             </div>
-            <p class="pb-eeat-meta">Formula audited &amp; unit-tested: <strong>November 2026</strong> by <a href="/methodology/"><strong>PaceBowl Pet Nutrition Editorial Board</strong></a></p>
+            <p class="pb-eeat-meta">Formula audited &amp; unit-tested: <strong>December 2026</strong> by <a href="/methodology/"><strong>PaceBowl Pet Nutrition Editorial Board</strong></a></p>
           </div>
         </div>
         <div>
@@ -319,9 +371,13 @@
       </div>
       <div class="pb-footer-links">
         <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Weight Loss &amp; Chart</a>
         <a href="/tools/barf-raw-dog-food-calculator/">BARF Raw</a>
         <a href="/tools/dog-food-transition-calculator/">7-Day Transition</a>
-        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
         <a href="/tools/puppy-adult-weight-calculator/">Puppy Weight</a>
         <a href="/methodology/">Methodology</a>
         <a href="/about/">About</a>

@@ -87,7 +87,7 @@
       "url": "https://pacebowl.com/methodology/",
       "name": "Veterinary Nutrition Methodology & Formula Audit | PaceBowl",
       "description": "How PaceBowl calibrates dog and cat calorie, BARF 80/10/10, and food transition formulas against WSAVA, NRC 2006, and AAFCO veterinary nutrition standards.",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-04",
       "isPartOf": {
         "@id": "https://pacebowl.com/#website"
       },
@@ -148,9 +148,13 @@
       </a>
       <nav class="pb-nav-links" aria-label="Primary Pet Calculators">
         <a href="/tools/dog-calorie-feeding-calculator/" class="">Dog Calories</a>
-        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw Diet</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw</a>
         <a href="/tools/dog-food-transition-calculator/" class="">7-Day Transition</a>
-        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet & Dry</a>
         <a href="/tools/puppy-adult-weight-calculator/" class="">Puppy Weight</a>
       </nav>
     </div>
@@ -160,7 +164,7 @@
 
             <nav class="pb-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Methodology &amp; Editorial Policy</span></nav>
             <section class="pb-hero">
-              <div class="pb-pill">🩺 E-E-A-T Clinical Grounding · Audited November 2026</div>
+              <div class="pb-pill">🩺 E-E-A-T Clinical Grounding · Audited December 2026</div>
               <h1>Veterinary Nutrition Methodology &amp; Formula Verification</h1>
               <p>Every PaceBowl calculator is grounded in peer-reviewed veterinary nutrition equations, verified by automated unit tests, and published openly as plain-text algorithm specifications.</p>
             </section>
@@ -172,11 +176,15 @@
                   <table class="pb-table">
                     <thead><tr><th>Calculator</th><th>Primary Reference Standard</th><th>Open Math Spec</th></tr></thead>
                     <tbody>
-                      <tr><td><strong>Dog Calorie &amp; Feeding</strong></td><td>WSAVA RER = 70 × (kg^0.75) &amp; Life-Stage DER</td><td><a href="/tools/dog-calorie-feeding-calculator/algorithm.md">algorithm.md</a></td></tr>
-                      <tr><td><strong>BARF / PMR Raw Diet</strong></td><td>70/10/5/5/7/2/1 BARF &amp; 80/10/5/5 PMR Ratios</td><td><a href="/tools/barf-raw-dog-food-calculator/algorithm.md">algorithm.md</a></td></tr>
-                      <tr><td><strong>7-Day Food Transition</strong></td><td>Calorie-Matched Gradual GI Transition Protocol</td><td><a href="/tools/dog-food-transition-calculator/algorithm.md">algorithm.md</a></td></tr>
-                      <tr><td><strong>Cat Wet &amp; Dry Split</strong></td><td>WSAVA Feline RER/DER &amp; Hepatic Lipidosis Floor (0.8×)</td><td><a href="/tools/cat-calorie-feeding-calculator/algorithm.md">algorithm.md</a></td></tr>
-                      <tr><td><strong>Puppy Adult Weight</strong></td><td>WALTHAM / Breed-Size Canine Growth Curves</td><td><a href="/tools/puppy-adult-weight-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/dog-calorie-feeding-calculator/">Dog Calorie &amp; Feeding Calculator</a></strong></td><td>WSAVA RER = 70 × (kg^0.75) &amp; Life-Stage DER</td><td><a href="/tools/dog-calorie-feeding-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/pet-food-cups-to-grams-converter/">Pet Food Cups to Grams + kcal/kg</a></strong></td><td>NRC 2006 &amp; FEDIAF Bulk Density (kcal/cup ÷ kcal/kg × 1,000)</td><td><a href="/tools/pet-food-cups-to-grams-converter/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/wet-and-dry-mixed-feeding-calculator/">Cat &amp; Dog Wet + Dry Mixed Calculator</a></strong></td><td>NRC MER Calorie Split &amp; 78% Wet Moisture Hydration Model</td><td><a href="/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/cat-calorie-feeding-calculator/">Indoor Cat Wet/Dry Calorie Split</a></strong></td><td>WSAVA Feline RER/DER &amp; Hepatic Lipidosis Floor (0.8×)</td><td><a href="/tools/cat-calorie-feeding-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten Feeding Schedule</a></strong></td><td>NRC 2006 / FEDIAF Growth Multipliers &amp; Giant-Breed Guard</td><td><a href="/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Pet Weight-Loss &amp; 4-Pet Fridge Card</a></strong></td><td>AAHA / WSAVA BCS 6–9 Ideal-Weight RER &amp; Weekly 1–2% Cap</td><td><a href="/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/barf-raw-dog-food-calculator/">BARF / PMR 80/10/10 Raw Calculator</a></strong></td><td>70/10/5/5/7/2/1 BARF &amp; 80/10/5/5 PMR Ratios</td><td><a href="/tools/barf-raw-dog-food-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/dog-food-transition-calculator/">7-Day Dog Food Transition Schedule</a></strong></td><td>Calorie-Matched Gradual GI Transition Protocol</td><td><a href="/tools/dog-food-transition-calculator/algorithm.md">algorithm.md</a></td></tr>
+                      <tr><td><strong><a href="/tools/puppy-adult-weight-calculator/">Puppy Adult Weight Growth Predictor</a></strong></td><td>WALTHAM / Breed-Size Canine Growth Curves</td><td><a href="/tools/puppy-adult-weight-calculator/algorithm.md">algorithm.md</a></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -195,9 +203,13 @@
       </div>
       <div class="pb-footer-links">
         <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Weight Loss &amp; Chart</a>
         <a href="/tools/barf-raw-dog-food-calculator/">BARF Raw</a>
         <a href="/tools/dog-food-transition-calculator/">7-Day Transition</a>
-        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
         <a href="/tools/puppy-adult-weight-calculator/">Puppy Weight</a>
         <a href="/methodology/">Methodology</a>
         <a href="/about/">About</a>

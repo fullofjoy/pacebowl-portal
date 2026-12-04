@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wet + Dry Mixed Feeding Calculator — Cat + Dog Cans + Grams</title>
+  <meta name="description" content="Balance canned wet food (3 oz, 5.5 oz, 13 oz) and dry kibble for cats or dogs by custom calorie split or 1-can top-up mode against NRC RER/MER gram targets.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/">
+  <link rel="alternate" type="application/json" href="https://pacebowl.com/.well-known/agent-skills/index.json" title="Agent Skills Index">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="author" content="PaceBowl Pet Nutrition Editorial Team">
+  <meta property="og:image:alt" content="PaceBowl Cat and Dog Wet Plus Dry Mixed Feeding Calculator">
+  <link rel="alternate" type="text/markdown" href="https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md" title="Plain-Text Algorithm Specification">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="google-site-verification" content="p_5pqOozjilh_Db2M0Owy5AQCZHdlvAVFpxQ-Asdxcs">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaceBowl Pet Nutrition">
+  <meta property="og:title" content="Wet + Dry Mixed Feeding Calculator — Cat + Dog Cans + Grams">
+  <meta property="og:description" content="Balance canned wet food (3 oz, 5.5 oz, 13 oz) and dry kibble for cats or dogs by custom calorie split or 1-can top-up mode against NRC RER/MER gram targets.">
+  <meta property="og:url" content="https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/">
+  <meta property="og:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wet + Dry Mixed Feeding Calculator — Cat + Dog Cans + Grams">
+  <meta name="twitter:description" content="Balance canned wet food (3 oz, 5.5 oz, 13 oz) and dry kibble for cats or dogs by custom calorie split or 1-can top-up mode against NRC RER/MER gram targets.">
+  <meta name="twitter:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+
+  <link rel="stylesheet" href="/assets/css/pacebowl.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pacebowl.com/#organization",
+      "name": "PaceBowl Pet Nutrition",
+      "alternateName": "PaceBowl",
+      "slogan": "Precision Pet Portion & Slow-Feeding Calculators.",
+      "url": "https://pacebowl.com/",
+      "description": "PaceBowl Pet Nutrition provides free, veterinary-standard dog and cat feeding, BARF/PMR raw diet, cups-to-grams conversion, mixed wet/dry, and puppy/kitten growth calculators based on WSAVA, NRC 2006, and FEDIAF guidelines.",
+      "foundingDate": "2026",
+      "inLanguage": "en-US",
+      "areaServed": "Worldwide",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "sameAs": [
+        "https://github.com/fullofjoy",
+        "https://www.wikidata.org/wiki/Q144",
+        "https://www.wikidata.org/wiki/Q146",
+        "https://www.wikidata.org/wiki/Q38404",
+        "https://www.wikidata.org/wiki/Q170201"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "editorial and formula verification",
+          "url": "https://pacebowl.com/methodology/",
+          "availableLanguage": ["en"]
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pacebowl.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wet + Dry Mixed Feeding Calculator",
+          "item": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/#webapplication",
+      "name": "PaceBowl Cat & Dog Wet + Dry Mixed Feeding Calculator",
+      "url": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "browserRequirements": "Requires JavaScript",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "featureList": [
+        "Supports 3 oz (85g), 5.5 oz (156g), and 13 oz (370g) canned wet food presets plus custom kcal/can",
+        "Custom calorie split ratios (25/75, 50/50, 75/25) OR '1 can + top up rest with kibble' mode",
+        "Outputs exact daily and per-meal portions in cans, wet ounces/grams, and dry kibble grams/cups",
+        "Estimates daily dietary moisture intake in ml and exports a printable A4 mixed feeding chart"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Cat and dog owners feeding combination canned wet food and dry kibble diets"
+      },
+      "publisher": {
+        "@id": "https://pacebowl.com/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Balance Canned Wet Food and Dry Kibble for Cats and Dogs",
+      "totalTime": "PT2M",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "PaceBowl Wet + Dry Mixed Feeding Calculator"
+        }
+      ],
+      "supply": [
+        {
+          "@type": "HowToSupply",
+          "name": "Wet can size (3 oz / 85g, 5.5 oz / 156g, or 13 oz / 370g) and kcal/can"
+        },
+        {
+          "@type": "HowToSupply",
+          "name": "Dry kibble kcal/100g (or kcal/kg) and kcal/cup"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select your cat or dog's weight and NRC/WSAVA life stage",
+          "text": "Compute exact daily Maintenance Energy Requirement (MER) calories from body weight."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose your canned wet food size and kcal per can",
+          "text": "Pick 3 oz (85g), 5.5 oz (156g), or 13 oz (370g) cans—or enter the exact kcal/can printed on your label."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Pick a percentage calorie split or '1 can + kibble top-up' mode",
+          "text": "Select 25%/75%, 50%/50%, 75%/25% wet-to-dry calories, or fix 1 can/day and top up remaining calories with dry kibble."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Weigh wet and dry portions in grams and print your A4 chart",
+          "text": "Serve exact wet ounces/grams and dry kibble grams across 2 to 3 meals and export the free A4 PDF fridge tracker."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate mixed wet and dry food portions for a cat or dog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never feed half the bag's dry recommendation plus half the can's recommendation without checking calories. Instead, compute daily NRC MER calories, allocate wet calories (by 25%-75% split or fixed cans), and divide remaining dry calories by dry kcal/100g to get exact dry kibble grams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much dry kibble should I feed a 10 lb cat alongside one 3 oz can of wet food?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 10 lb (4.54 kg) spayed indoor cat needs ~262 kcal/day (1.2x RER). Subtracting one 3 oz (85g) wet can (85 kcal) leaves 177 kcal for dry kibble, which equals 47g (1.7 oz or 0.44 cup) of 380 kcal/100g kibble per day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a 50/50 wet and dry split measured by weight or by calories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Veterinary nutritionists always split mixed diets by calories, not gram weight! Canned wet food is ~78% water (~95-110 kcal/100g), whereas dry kibble is ~10% water (~360-400 kcal/100g)—nearly 4x more calorie-dense per gram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I mix wet food and dry kibble in the same slow-feeder bowl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—spreading canned pate or shreds across slow-feeder ridges with dry kibble extends licking time and boosts hydration. Pick up uneaten wet-mixed food within 30 to 45 minutes at room temperature and wash the bowl with warm soapy water."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+  (function () {
+    try {
+      var p = new URLSearchParams(window.location.search).get('umami_ignore');
+      if (p === '1') localStorage.setItem('umami.disabled', '1');
+      else if (p === '0') localStorage.removeItem('umami.disabled');
+    } catch (e) {}
+    window.__matrixUmamiBeforeSend = function (type, payload) {
+      try {
+        if (localStorage.getItem('umami.disabled') === '1') return false;
+        if (navigator.webdriver) return false;
+        if (/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent || '')) return false;
+        var h = window.location.hostname || '';
+        if (h === 'localhost' || h === '127.0.0.1' || /\.(pages\.dev|workers\.dev|instabox\.tech)$/i.test(h)) return false;
+      } catch (e) {}
+      return payload;
+    };
+  })();
+  </script>
+  <script defer src="https://umami-ruby-alpha-96.vercel.app/script.js" data-website-id="260de255-2ac2-4a9b-a17d-e4aec78f9ab1" data-domains="pacebowl.com,www.pacebowl.com" data-before-send="__matrixUmamiBeforeSend"></script>
+  <script defer src="/assets/js/pacebowl-math.js"></script>
+  <script defer src="/assets/js/pacebowl-pdf.js"></script>
+  <script defer src="/assets/js/pacebowl-feedback.js"></script>
+</head>
+<body>
+  <header class="pb-header">
+    <div class="pb-container pb-nav-inner">
+      <a href="/" class="pb-logo">
+        <span>🐾 PaceBowl</span>
+        <span class="pb-logo-badge">Pet Nutrition</span>
+      </a>
+      <nav class="pb-nav-links" aria-label="Primary Pet Calculators">
+        <a href="/tools/dog-calorie-feeding-calculator/" class="">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="active">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/" class="">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/" class="">Puppy Weight</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pb-container">
+
+    <nav class="pb-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Wet + Dry Mixed Feeding Calculator</span></nav>
+    <section class="pb-hero">
+      <div class="pb-pill">🥫 Cat &amp; Dog Combination Feeding · 3 oz / 5.5 oz / 13 oz Cans · Zero-Login Client-Side</div>
+      <h1>Cat &amp; Dog Wet + Dry Mixed Feeding Calculator (Ounces, Cans &amp; Grams)</h1>
+      <p class="pb-aeo-answer"><strong>To balance canned wet food and dry kibble for cats or dogs, compute daily NRC energy (`MER = 70 × kg^0.75 × factor`), split calories by ratio (`25/75`, `50/50`, `75/25`) or subtract fixed cans (`3 oz / 85g`, `5.5 oz / 156g`, `13 oz / 370g`), and weigh remaining dry kibble in grams.</strong></p>
+    </section>
+
+    <aside class="pb-slowfeeder-strip" aria-label="Slow-feeder mixed feeding guide">
+      <div class="pb-slowfeeder-copy">
+        <strong>Serving wet pate + kibble in a slow-feeder or lick mat?</strong>
+        <span><code>PaceBowl.com</code> calculates exact wet ounces and dry kibble grams 100% locally in your browser—zero signup or email wall required.</span>
+      </div>
+      <div class="pb-slowfeeder-actions">
+        <a href="/tools/dog-calorie-feeding-calculator/" class="pb-sf-btn pb-sf-btn-primary">Calculate Slow-Feeder Meal Portion &rarr;</a>
+        <a href="/privacy/" class="pb-sf-btn pb-sf-btn-secondary">100% Client-Side Zero-Login Privacy &rarr;</a>
+      </div>
+    </aside>
+
+    <section class="pb-calc-grid" aria-label="Wet and Dry Mixed Pet Feeding Calculator">
+      <div class="pb-card">
+        <div class="pb-field">
+          <label for="mx-weight">1. Pet Weight &amp; Species Life Stage (NRC / WSAVA MER)</label>
+          <div class="pb-input-row" style="margin-bottom:8px;">
+            <input id="mx-weight" type="number" min="1" max="220" step="0.5" value="10" aria-label="Pet weight">
+            <select id="mx-unit" style="max-width:95px;" aria-label="Weight unit">
+              <option value="lb" selected>lbs</option>
+              <option value="kg">kg</option>
+            </select>
+            <select id="mx-meals" style="max-width:135px;" aria-label="Meals per day">
+              <option value="2" selected>2 meals/day</option>
+              <option value="3">3 meals/day</option>
+              <option value="4">4 meals/day</option>
+            </select>
+          </div>
+          <select id="mx-stage">
+            <option value="cat_indoor" selected>Cat — Indoor Spayed / Neutered Adult (1.2× RER)</option>
+            <option value="cat_active">Cat — Intact / Active Adult (1.4× RER)</option>
+            <option value="cat_weight_loss">Cat — Overweight Safe Weight Loss (0.8× Ideal RER)</option>
+            <option value="cat_senior">Cat — Senior 10+ Years (1.1× RER)</option>
+            <option value="cat_kitten">Cat — Growing Kitten Under 12 Months (2.5× RER)</option>
+            <option value="dog_neutered">Dog — Neutered / Spayed Adult (1.6× RER)</option>
+            <option value="dog_intact">Dog — Intact Adult (1.8× RER)</option>
+            <option value="dog_weight_loss">Dog — Overweight Weight Loss (1.0× Ideal RER)</option>
+            <option value="dog_senior">Dog — Senior 7+ Years (1.3× RER)</option>
+            <option value="dog_active">Dog — Active / Working Dog (2.2× RER)</option>
+          </select>
+        </div>
+
+        <div class="pb-field">
+          <label for="mx-can-preset">2. Canned Wet Food Size &amp; Calories (<code>grams/can</code> &amp; <code>kcal/can</code>)</label>
+          <select id="mx-can-preset" style="margin-bottom:8px;">
+            <option value="can_3oz" selected>3 oz / 85g Classic Cat Can (~85 kcal/can)</option>
+            <option value="pouch_2_8oz">2.8 oz / 80g Shreds Pouch (~68 kcal/pouch)</option>
+            <option value="can_5_5oz">5.5 oz / 156g Cat or Small Dog Can (~165 kcal/can)</option>
+            <option value="tub_10oz">10 oz / 283g Wet Tub (~290 kcal/tub)</option>
+            <option value="can_13oz">13 oz / 370g Large Dog Canned Loaf (~385 kcal/can)</option>
+            <option value="custom">Custom Can Weight &amp; kcal/can</option>
+          </select>
+          <div class="pb-input-row">
+            <div style="flex:1; min-width:0;">
+              <input id="mx-can-g" type="number" min="25" max="1000" value="85" aria-label="Wet can weight in grams">
+              <div class="pb-hint">Can Net Weight (g)</div>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <input id="mx-can-kcal" type="number" min="20" max="1200" value="85" aria-label="Calories per wet can">
+              <div class="pb-hint">kcal per Full Can</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-field">
+          <label for="mx-mode">3. Mixed Feeding Split Mode</label>
+          <select id="mx-mode" style="margin-bottom:8px;">
+            <option value="pct_split" selected>Percentage Calorie Split (25/75, 50/50, 75/25)</option>
+            <option value="fixed_cans">Fixed Cans + Top Up Rest with Kibble (e.g. 1 Can + Kibble)</option>
+          </select>
+
+          <div id="mx-split-wrap">
+            <div class="pb-preset-row" style="margin-bottom:8px;">
+              <button type="button" class="pb-chip" data-split="25">25% Wet / 75% Dry</button>
+              <button type="button" class="pb-chip active" data-split="50">50% Wet / 50% Dry</button>
+              <button type="button" class="pb-chip" data-split="75">75% Wet / 25% Dry</button>
+            </div>
+            <div class="pb-input-row" style="align-items:center;">
+              <input id="mx-wet-pct" type="number" min="5" max="95" step="5" value="50" aria-label="Wet calorie percentage">
+              <span style="font-size:13px; color:var(--muted); white-space:nowrap;">% Calories from Wet Food</span>
+            </div>
+          </div>
+
+          <div id="mx-fixed-wrap" style="display:none;">
+            <div class="pb-preset-row" style="margin-bottom:8px;">
+              <button type="button" class="pb-chip" data-cans="0.5">1/2 Can + Kibble</button>
+              <button type="button" class="pb-chip active" data-cans="1">1 Can + Top Up Kibble</button>
+              <button type="button" class="pb-chip" data-cans="1.5">1.5 Cans + Kibble</button>
+              <button type="button" class="pb-chip" data-cans="2">2 Cans + Kibble</button>
+            </div>
+            <div class="pb-input-row" style="align-items:center;">
+              <input id="mx-fixed-cans" type="number" min="0.25" max="8" step="0.25" value="1" aria-label="Fixed cans per day">
+              <span style="font-size:13px; color:var(--muted); white-space:nowrap;">Wet Cans / Day (+ Rest in Kibble)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-field" style="margin-bottom:0;">
+          <label for="mx-dry-100g">4. Dry Kibble Density (<code>kcal/100g</code> &amp; <code>kcal/cup</code>)</label>
+          <div class="pb-input-row">
+            <div style="flex:1; min-width:0;">
+              <input id="mx-dry-100g" type="number" min="250" max="550" step="5" value="380" aria-label="Dry kibble kcal per 100g">
+              <div class="pb-hint">Dry kcal/100g (3,800 kcal/kg)</div>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <input id="mx-dry-cup" type="number" min="180" max="750" step="5" value="400" aria-label="Dry kibble kcal per cup">
+              <div class="pb-hint">Dry kcal/cup</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-card pb-card-accent">
+        <div class="pb-kpi-grid">
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Daily MER Calorie Target</div>
+            <div class="pb-kpi-val" id="out-mx-mer">262 kcal</div>
+            <div class="pb-kpi-sub" id="out-mx-split">50% Wet · 50% Dry (RER 218)</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Daily Wet Food Portion</div>
+            <div class="pb-kpi-val" id="out-mx-wet">131 g (4.6 oz)</div>
+            <div class="pb-kpi-sub" id="out-mx-wet-sub">1.54 cans/day · 131 kcal</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Daily Dry Kibble Portion</div>
+            <div class="pb-kpi-val" id="out-mx-dry">34 g (1.2 oz)</div>
+            <div class="pb-kpi-sub" id="out-mx-dry-sub">0.33 cup/day · 131 kcal</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Per-Meal Serving (2×/day)</div>
+            <div class="pb-kpi-val" id="out-mx-meal">66g wet + 17g dry</div>
+            <div class="pb-kpi-sub" id="out-mx-water">~106 ml/day moisture from food</div>
+          </div>
+        </div>
+        <div class="pb-notice" id="out-mx-warn" style="display:none;"></div>
+        <div class="pb-notice" id="out-mx-tip">
+          <strong>Hydration Bonus:</strong> Canned food (~78% moisture) delivers <strong>~106 ml of daily water</strong> directly in the bowl—supporting feline urinary tract health and canine satiety while dry kibble adds measured crunch.
+        </div>
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="btn-mx-pdf" class="pb-btn pb-btn-primary">📄 Download Printable A4 Mixed Feeding Chart (PDF)</button>
+          <a href="/tools/pet-food-cups-to-grams-converter/" class="pb-btn pb-btn-outline">Need Cup-to-Gram Density Help? Open Cups &harr; Grams Converter &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="pb-eeat" aria-label="Veterinary Standards Verification and E-E-A-T Notice">
+      <div class="pb-eeat-head">
+        <div class="pb-eeat-title-wrap">
+          <div class="pb-eeat-check" aria-hidden="true">✓</div>
+          <div>
+            <div class="pb-eeat-badges">
+              <span class="pb-eeat-kicker">Verified Veterinary Nutrition Compliance</span>
+              <span class="pb-eeat-pill">NRC 2006 · WSAVA · AAFCO ME</span>
+            </div>
+            <p class="pb-eeat-meta">Formula audited &amp; unit-tested: <strong>December 2026</strong> by <a href="/methodology/"><strong>PaceBowl Pet Nutrition Editorial Board</strong></a></p>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="pb-eeat-action" onclick="var b=document.getElementById('pb-fb-trigger');if(b)b.click();">Report Formula Variance ✉</button>
+        </div>
+      </div>
+      <div class="pb-eeat-grid">
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">📐</span>
+          <div>
+            <strong>Calorie-First Balancing</strong>
+            <span>Splits mixed meals strictly by <b>Metabolizable Energy (kcal)</b> rather than volume, accounting for the ~4× calorie-density gap between dry kibble and 78%-moisture wet cans.</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🩺</span>
+          <div>
+            <strong>Food Hygiene &amp; Safety</strong>
+            <span>Refrigerate opened 5.5 oz or 13 oz cans with a silicone lid at ≤4°C (40°F) for up to 48–72 hours, and discard wet-mixed bowl leftovers after 45 minutes.</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <strong>Open Formula &amp; Privacy</strong>
+            <span>100% browser-local math with zero login. Inspect equations in <a href="/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md">algorithm.md</a> or review our <a href="/methodology/">full methodology</a>.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="pb-section" aria-label="Step-by-step guide and mathematical formula">
+      <div class="pb-card">
+        <h2>How to Mix Wet Canned Food and Dry Kibble Without Overfeeding</h2>
+        <ol class="pb-steps">
+          <li class="pb-step">
+            <span class="pb-step-num">1</span>
+            <div><h3>Compute your cat or dog's daily NRC MER target</h3><p>Start with <code>RER = 70 × (weight_kg)^0.75</code> multiplied by life stage (e.g., 262 kcal/day for a 10 lb indoor cat; 893 kcal/day for a 35 lb neutered dog).</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">2</span>
+            <div><h3>Select your can format (3 oz / 85g, 5.5 oz / 156g, or 13 oz / 370g)</h3><p>Read the <code>kcal/can</code> number on the back label—pate recipes often carry 20%–35% more calories per can than shreds in gravy.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">3</span>
+            <div><h3>Choose Percentage Split OR &ldquo;1 Can + Top Up with Kibble&rdquo;</h3><p>Use <strong>50%/50%</strong> for balanced hydration, <strong>75% wet</strong> for cats needing extra water intake, or <strong>Fixed Cans</strong> when you prefer opening exactly 1 whole can per day with zero fridge leftovers.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">4</span>
+            <div><h3>Weigh remaining dry kibble in grams</h3><p>Convert remaining dry calories using <code>kcal/100g</code> (note: <code>3,800 kcal/kg = 380 kcal/100g</code>) and serve across morning and evening meals.</p></div>
+          </li>
+        </ol>
+        <h3>Exact Mixed-Feeding Formula &amp; Worked Examples</h3>
+        <pre class="pb-formula-box"><code>MER (kcal/day)      = round(70 * (weight_kg ^ 0.75)) * stage_factor
+Wet kcal (Split)    = MER * (wet_pct / 100)
+Wet kcal (Fixed)    = fixed_cans * kcal_per_can
+Remaining Dry kcal  = max(0, MER - Wet kcal)
+Wet Grams / Day     = (Wet kcal / kcal_per_can) * can_weight_grams
+Dry Grams / Day     = (Remaining Dry kcal / dry_kcal_per_100g) * 100</code></pre>
+        <p><strong>Cat 1-Can Top-Up Example:</strong> A 10 lb (4.54 kg) spayed indoor cat needs 262 kcal/day. Feeding <strong>1 full 3 oz (85 g) can</strong> at 85 kcal supplies 32% of daily energy and leaves 177 kcal—equal to <strong>47 g (1.7 oz / 0.44 cup)</strong> of 380 kcal/100g dry kibble.</p>
+        <p><strong>Dog 50%/50% Split Example:</strong> A 35 lb (15.88 kg) neutered adult dog needs 893 kcal/day. A 50%/50% split provides 447 kcal from wet food (<strong>1.16 cans / 429 g / 15.1 oz</strong> of a 13 oz 385-kcal loaf can) plus 446 kcal of dry kibble (<strong>124 g / 4.4 oz / 1.24 cups</strong> at 360 kcal/100g).</p>
+        <a class="pb-md-link" href="/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md">📄 Read Machine-Readable Algorithm Specification (algorithm.md)</a>
+      </div>
+    </section>
+
+    <section class="pb-section">
+      <h2>How Much Wet and Dry Food Should Cats &amp; Dogs Eat Per Day? (Reference Table)</h2>
+      <div class="pb-card pb-table-wrap">
+        <table class="pb-table">
+          <thead>
+            <tr>
+              <th>Pet Profile &amp; Weight</th>
+              <th>Daily MER</th>
+              <th>Can Format Used</th>
+              <th>50% Wet / 50% Dry Split</th>
+              <th>1 Whole Can + Kibble Top-Up</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cat · 8 lb (3.6 kg)</strong></td><td>221 kcal</td><td>3 oz (85g · 85 kcal)</td><td>111 g (3.9 oz) wet + 29 g dry</td><td>1 can (85 g) + 36 g dry kibble</td></tr>
+            <tr><td><strong>Cat · 10 lb (4.5 kg)</strong></td><td>262 kcal</td><td>3 oz (85g · 85 kcal)</td><td>131 g (4.6 oz) wet + 34 g dry</td><td>1 can (85 g) + 47 g dry kibble</td></tr>
+            <tr><td><strong>Cat · 12 lb (5.4 kg)</strong></td><td>299 kcal</td><td>5.5 oz (156g · 165 kcal)</td><td>141 g (5.0 oz) wet + 39 g dry</td><td>1 can (156 g) + 35 g dry kibble</td></tr>
+            <tr><td><strong>Cat · 15 lb (6.8 kg)</strong></td><td>354 kcal</td><td>5.5 oz (156g · 165 kcal)</td><td>167 g (5.9 oz) wet + 47 g dry</td><td>1 can (156 g) + 50 g dry kibble</td></tr>
+            <tr><td><strong>Dog · 15 lb (6.8 kg)</strong></td><td>472 kcal</td><td>5.5 oz (156g · 165 kcal)</td><td>223 g (7.9 oz) wet + 66 g dry</td><td>1 can (156 g) + 85 g dry kibble</td></tr>
+            <tr><td><strong>Dog · 35 lb (15.9 kg)</strong></td><td>893 kcal</td><td>13 oz (370g · 385 kcal)</td><td>429 g (15.1 oz) wet + 124 g dry</td><td>1 can (370 g) + 141 g dry kibble</td></tr>
+            <tr><td><strong>Dog · 50 lb (22.7 kg)</strong></td><td>1,163 kcal</td><td>13 oz (370g · 385 kcal)</td><td>559 g (19.7 oz) wet + 162 g dry</td><td>1 can (370 g) + 216 g dry kibble</td></tr>
+            <tr><td><strong>Dog · 75 lb (34.0 kg)</strong></td><td>1,578 kcal</td><td>13 oz (370g · 385 kcal)</td><td>758 g (26.7 oz) wet + 219 g dry</td><td>1 can (370 g) + 331 g dry kibble</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pb-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="pb-card">
+        <div class="pb-faq-item">
+          <h3>How do I calculate mixed wet and dry food portions for a cat or dog?</h3>
+          <p><strong>Never feed half the bag's dry recommendation plus half the can's recommendation without checking calories.</strong> Instead, compute daily NRC MER calories, allocate wet calories (by 25%–75% split or fixed cans), and divide remaining dry calories by dry kcal/100g to get exact dry kibble grams.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>How much dry kibble should I feed a 10 lb cat alongside one 3 oz can of wet food?</h3>
+          <p><strong>A 10 lb (4.54 kg) spayed indoor cat needs ~262 kcal/day (1.2× RER).</strong> Subtracting one 3 oz (85g) wet can (85 kcal) leaves 177 kcal for dry kibble, which equals 47g (1.7 oz or 0.44 cup) of 380 kcal/100g kibble per day.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>Is a 50/50 wet and dry split measured by weight or by calories?</h3>
+          <p><strong>Veterinary nutritionists always split mixed diets by calories, not gram weight!</strong> Canned wet food is ~78% water (~95–110 kcal/100g), whereas dry kibble is ~10% water (~360–400 kcal/100g)—nearly 4× more calorie-dense per gram.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>Can I mix wet food and dry kibble in the same slow-feeder bowl?</h3>
+          <p><strong>Yes—spreading canned pate or shreds across slow-feeder ridges with dry kibble extends licking time and boosts hydration.</strong> Pick up uneaten wet-mixed food within 30 to 45 minutes at room temperature and wash the bowl with warm soapy water.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-section" aria-label="More Pet Feeding Calculators">
+      <h2>Explore More PaceBowl Pet Nutrition Calculators</h2>
+      <div class="pb-tools-grid">
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">⚖️</div>
+            <h3>Pet Food Cups to Grams Converter</h3>
+            <p>Convert 1 cup of cat or dog kibble into grams and decode bag kcal/kg labels into meal scoops.</p>
+          </div>
+          <span class="pb-tool-cta">Open Converter &rarr;</span>
+        </a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐈</div>
+            <h3>Cat Wet &amp; Dry Feeding Calculator</h3>
+            <p>Balance daily wet cans with exact remaining dry kibble grams for indoor cats.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/dog-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐕</div>
+            <h3>Dog Calorie &amp; Feeding Calculator</h3>
+            <p>Calculate exact daily kcal, grams, and cups using WSAVA RER/DER formulas.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐾</div>
+            <h3>Puppy &amp; Kitten Feeding Schedule</h3>
+            <p>Age-adjusted 3.0×, 2.5×, and 2.0× RER daily calorie and 3–4 meal gram charts for growing pets.</p>
+          </div>
+          <span class="pb-tool-cta">Open Growth Schedule &rarr;</span>
+        </a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">📋</div>
+            <h3>Weight-Loss &amp; Multi-Pet Fridge Card</h3>
+            <p>Safe BCS 6–9 ideal-weight RER trim plans plus a printable A4 4-pet sitter fridge feeding card.</p>
+          </div>
+          <span class="pb-tool-cta">Open Fridge Card Builder &rarr;</span>
+        </a>
+        <a href="/tools/dog-food-transition-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🔄</div>
+            <h3>7-Day Dog Food Transition Chart</h3>
+            <p>Calorie-matched day-by-day old vs. new kibble mixing schedule to prevent upset stomach.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-footer">
+    <div class="pb-container pb-footer-inner">
+      <div>
+        <strong>PaceBowl Pet Nutrition Studio</strong> · Operated by Aeterna Paws Memorials LLC (Wyoming, USA) · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
+      </div>
+      <div class="pb-footer-links">
+        <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/">Puppy Weight</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:support@pacebowl.com">support@pacebowl.com</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function onCanPreset() {
+        if (!window.PaceBowlMath) return;
+        var key = document.getElementById('mx-can-preset').value;
+        var p = window.PaceBowlMath.WET_CAN_PRESETS[key];
+        if (p && key !== 'custom') {
+          document.getElementById('mx-can-g').value = p.grams;
+          document.getElementById('mx-can-kcal').value = p.kcal;
+        }
+        run();
+      }
+
+      function onModeToggle() {
+        var m = document.getElementById('mx-mode').value;
+        document.getElementById('mx-split-wrap').style.display = m === 'pct_split' ? 'block' : 'none';
+        document.getElementById('mx-fixed-wrap').style.display = m === 'fixed_cans' ? 'block' : 'none';
+        run();
+      }
+
+      function run() {
+        if (!window.PaceBowlMath) return;
+        var r = window.PaceBowlMath.calcMixedWetDry({
+          weight: document.getElementById('mx-weight').value,
+          unit: document.getElementById('mx-unit').value,
+          stage: document.getElementById('mx-stage').value,
+          meals: document.getElementById('mx-meals').value,
+          canPreset: document.getElementById('mx-can-preset').value,
+          canGrams: document.getElementById('mx-can-g').value,
+          kcalPerCan: document.getElementById('mx-can-kcal').value,
+          mode: document.getElementById('mx-mode').value,
+          wetPct: document.getElementById('mx-wet-pct').value,
+          fixedCans: document.getElementById('mx-fixed-cans').value,
+          dryKcalPer100g: document.getElementById('mx-dry-100g').value,
+          dryKcalPerCup: document.getElementById('mx-dry-cup').value
+        });
+
+        document.getElementById('out-mx-mer').textContent = r.mer.toLocaleString() + ' kcal';
+        document.getElementById('out-mx-split').textContent = r.wetPctActual + '% Wet · ' + r.dryPctActual + '% Dry (RER ' + r.rer + ')';
+        document.getElementById('out-mx-wet').textContent = r.wetGramsDay + ' g (' + r.wetOzDay + ' oz)';
+        document.getElementById('out-mx-wet-sub').textContent = r.wetCansDay + ' can(s)/day · ' + r.wetKcal + ' kcal';
+        document.getElementById('out-mx-dry').textContent = r.dryGramsDay + ' g (' + r.dryOzDay + ' oz)';
+        document.getElementById('out-mx-dry-sub').textContent = r.dryCupsDay + ' cup(s)/day · ' + r.dryKcal + ' kcal';
+        document.getElementById('out-mx-meal').textContent = r.wetGramsMeal + 'g wet + ' + r.dryGramsMeal + 'g dry';
+        document.getElementById('out-mx-water').textContent = '~' + r.moistureMl + ' ml/day moisture (' + r.meals + '×/day)';
+        document.getElementById('out-mx-tip').innerHTML =
+          '<strong>Hydration Bonus:</strong> Your mixed ration supplies <strong>~' + r.moistureMl + ' ml of daily food moisture</strong> across ' +
+          r.meals + ' meals (' + r.wetGramsMeal + ' g wet + ' + r.dryGramsMeal + ' g / ' + r.dryCupsMeal + ' cup dry per meal).';
+
+        var w = document.getElementById('out-mx-warn');
+        if (r.overfedWarning) {
+          w.style.display = 'block';
+          w.innerHTML = '<strong>Calorie Alert:</strong> Your selected wet cans (' + r.wetKcal + ' kcal) already exceed daily MER (' + r.mer + ' kcal). Reduce daily wet cans or feed 0g dry kibble.';
+        } else {
+          w.style.display = 'none';
+        }
+        window.__lastMx = r;
+      }
+
+      document.getElementById('mx-can-preset').addEventListener('change', onCanPreset);
+      document.getElementById('mx-mode').addEventListener('change', onModeToggle);
+      ['mx-weight', 'mx-unit', 'mx-stage', 'mx-meals', 'mx-can-g', 'mx-can-kcal', 'mx-wet-pct', 'mx-fixed-cans', 'mx-dry-100g', 'mx-dry-cup'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+
+      var splitChips = document.querySelectorAll('.pb-chip[data-split]');
+      splitChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          splitChips.forEach(function (c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('mx-wet-pct').value = btn.getAttribute('data-split');
+          run();
+        });
+      });
+
+      var canChips = document.querySelectorAll('.pb-chip[data-cans]');
+      canChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          canChips.forEach(function (c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('mx-fixed-cans').value = btn.getAttribute('data-cans');
+          run();
+        });
+      });
+
+      document.getElementById('btn-mx-pdf').addEventListener('click', function () {
+        var r = window.__lastMx;
+        if (!r || !window.PaceBowlPdf) return;
+        var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        window.PaceBowlPdf.downloadFeedingChartPdf({
+          title: r.species + ' Wet + Dry Mixed Feeding Chart (' + r.mer + ' kcal/day)',
+          filename: 'PaceBowl-Wet-Dry-Mixed-Feeding-Chart.pdf',
+          summaryRows: [
+            ['Pet Profile & Weight:', r.weightLb + ' lbs (' + r.weightKg + ' kg) | ' + r.stageLabel],
+            ['Daily Energy & Split:', r.mer + ' kcal/day (' + r.wetPctActual + '% Wet / ' + r.dryPctActual + '% Dry | RER ' + r.rer + ')'],
+            ['Daily Wet Canned Food:', r.wetCansDay + ' can(s)/day = ' + r.wetGramsDay + ' g (' + r.wetOzDay + ' oz | ' + r.wetKcal + ' kcal)'],
+            ['Daily Dry Kibble:', r.dryGramsDay + ' g/day (' + r.dryOzDay + ' oz | ' + r.dryCupsDay + ' cups | ' + r.dryKcal + ' kcal)'],
+            ['Per-Meal Portion (' + r.meals + 'x/day):', r.wetGramsMeal + ' g wet + ' + r.dryGramsMeal + ' g (' + r.dryCupsMeal + ' c) dry']
+          ],
+          tableTitle: 'WEEKLY WET + DRY COMBINATION MEAL TRACKER',
+          tableHeaders: ['Day', 'Wet / Day', 'Dry / Day', 'Per Meal (' + r.meals + 'x)', 'Fed'],
+          tableRows: days.map(function (d) {
+            return [d, r.wetGramsDay + ' g (' + r.wetCansDay + ' can)', r.dryGramsDay + ' g (' + r.dryCupsDay + ' c)', r.wetGramsMeal + 'g + ' + r.dryGramsMeal + 'g', ''];
+          }),
+          checkboxes: true,
+          notes: [
+            'Cover opened wet food cans tightly and refrigerate at <=40F (4C) for up to 48-72 hours.',
+            'Estimated daily moisture from food: ~' + r.moistureMl + ' ml/day; always provide fresh water.',
+            'Keep extra treats under 10% of daily MER (' + Math.round(r.mer * 0.1) + ' kcal/day).'
+          ]
+        });
+      });
+
+      window.addEventListener('DOMContentLoaded', run);
+      setTimeout(run, 120);
+    })();
+  </script>
+</body>
+</html>

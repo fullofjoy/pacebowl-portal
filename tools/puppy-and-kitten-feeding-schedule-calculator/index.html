@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puppy + Kitten Feeding Schedule Calculator — Daily Meal Grams</title>
+  <meta name="description" content="Calculate age-adjusted daily calories, kibble grams, and 3 to 4 meal schedules for growing puppies and kittens (under 4, 4-6, and 6-12 months) using NRC RER.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/">
+  <link rel="alternate" type="application/json" href="https://pacebowl.com/.well-known/agent-skills/index.json" title="Agent Skills Index">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="author" content="PaceBowl Pet Nutrition Editorial Team">
+  <meta property="og:image:alt" content="PaceBowl Puppy and Kitten Age-Adjusted Feeding Schedule Calculator">
+  <link rel="alternate" type="text/markdown" href="https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md" title="Plain-Text Algorithm Specification">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="google-site-verification" content="p_5pqOozjilh_Db2M0Owy5AQCZHdlvAVFpxQ-Asdxcs">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaceBowl Pet Nutrition">
+  <meta property="og:title" content="Puppy + Kitten Feeding Schedule Calculator — Daily Meal Grams">
+  <meta property="og:description" content="Calculate age-adjusted daily calories, kibble grams, and 3 to 4 meal schedules for growing puppies and kittens (under 4, 4-6, and 6-12 months) using NRC RER.">
+  <meta property="og:url" content="https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/">
+  <meta property="og:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Puppy + Kitten Feeding Schedule Calculator — Daily Meal Grams">
+  <meta name="twitter:description" content="Calculate age-adjusted daily calories, kibble grams, and 3 to 4 meal schedules for growing puppies and kittens (under 4, 4-6, and 6-12 months) using NRC RER.">
+  <meta name="twitter:image" content="https://pacebowl.com/assets/og-pacebowl.png">
+
+  <link rel="stylesheet" href="/assets/css/pacebowl.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pacebowl.com/#organization",
+      "name": "PaceBowl Pet Nutrition",
+      "alternateName": "PaceBowl",
+      "slogan": "Precision Pet Portion & Slow-Feeding Calculators.",
+      "url": "https://pacebowl.com/",
+      "description": "PaceBowl Pet Nutrition provides free, veterinary-standard dog and cat feeding, BARF/PMR raw diet, cups-to-grams conversion, mixed wet/dry, and puppy/kitten growth calculators based on WSAVA, NRC 2006, and FEDIAF guidelines.",
+      "foundingDate": "2026",
+      "inLanguage": "en-US",
+      "areaServed": "Worldwide",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "sameAs": [
+        "https://github.com/fullofjoy",
+        "https://www.wikidata.org/wiki/Q144",
+        "https://www.wikidata.org/wiki/Q146",
+        "https://www.wikidata.org/wiki/Q38404",
+        "https://www.wikidata.org/wiki/Q170201"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "editorial and formula verification",
+          "url": "https://pacebowl.com/methodology/",
+          "availableLanguage": ["en"]
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pacebowl.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Puppy & Kitten Feeding Schedule Calculator",
+          "item": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/#webapplication",
+      "name": "PaceBowl Puppy & Kitten Age-Adjusted Feeding Schedule Calculator",
+      "url": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "browserRequirements": "Requires JavaScript",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "featureList": [
+        "Age-adjusted NRC/WSAVA multipliers for Under 4 Months (3.0x/2.5x), 4-6 Months (2.5x/2.0x), and 6-12 Months (2.0x/1.8x)",
+        "Dedicated Giant-Breed Puppy controlled orthopedic growth curve (95+ lb expected adult)",
+        "Outputs daily kcal, daily grams, 3 to 4 daily meal clock times, and exact grams per meal",
+        "Dynamic multi-stage growth progression table and printable A4 PDF feeding schedule"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Puppy and kitten owners planning age-adjusted daily calorie and meal portion schedules"
+      },
+      "publisher": {
+        "@id": "https://pacebowl.com/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Build an Age-Adjusted Puppy or Kitten Feeding Schedule",
+      "totalTime": "PT2M",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pacebowl.com/assets/og-pacebowl.png",
+        "width": 1200,
+        "height": 630
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "PaceBowl Puppy & Kitten Feeding Schedule Calculator"
+        }
+      ],
+      "supply": [
+        {
+          "@type": "HowToSupply",
+          "name": "Current puppy or kitten body weight (re-weighed every 2 weeks)"
+        },
+        {
+          "@type": "HowToSupply",
+          "name": "Growth-formula bag kcal/kg and kcal/cup"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select Standard Puppy, Giant-Breed Puppy, or Growing Kitten",
+          "text": "Giant-breed puppies (95+ lb expected adult) use a controlled 2.6x-1.8x RER curve to protect developing joints."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick your pet's current age band (Under 4, 4-6, or 6-12 months)",
+          "text": "Younger pets burn more calories per pound for growth and need 4 smaller daily meals to prevent hypoglycemia and bloat."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Enter current weight and puppy/kitten food density",
+          "text": "Read kcal/kg (typically 3,600-4,100 kcal/kg for growth diets) and kcal/cup from your food bag."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Follow the 3-4 meal gram schedule and update every 2 weeks",
+          "text": "Weigh your growing pet every 14 days, recalculate grams per meal, and step down the RER multiplier at 4 and 6 months."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much should a 4-month-old puppy or kitten eat per day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 4 months (entering the 4-6 month stage), a standard 15 lb (6.8 kg) puppy needs ~738 kcal/day (2.5x RER), or 199g of 3,700 kcal/kg puppy kibble split into 3 meals of 66g. A 4.5 lb (2.04 kg) 4-month-old kitten needs ~240 to 300 kcal/day (2.0x-2.5x RER), or 60g-75g/day across 3 to 4 meals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many times a day should puppies and kittens be fed by age?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Veterinarians recommend 4 meals per day from weaning to 4 months (especially for toy puppies prone to hypoglycemia), 3 meals per day from 4 to 6 months, and 2 to 3 meals per day from 6 to 12 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do giant-breed puppies need a lower calorie multiplier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excess calories and calcium in giant-breed puppies (Great Danes, Mastiffs, Saint Bernards, Bernese Mountain Dogs) accelerate bone growth faster than joint cartilage matures, increasing hip dysplasia and osteochondrosis risk. Our Giant-Breed curve moderates energy to 2.6x (<4 mo), 2.2x (4-6 mo), and 1.8x RER (6-12+ mo)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I recalculate my puppy or kitten's gram portions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Re-weigh your puppy or kitten every 2 weeks during months 2 through 6. Even though the RER multiplier drops at 4 months and 6 months, rising body weight increases Base RER—recalculating bi-weekly keeps growth steady at BCS 4-5/9."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+  (function () {
+    try {
+      var p = new URLSearchParams(window.location.search).get('umami_ignore');
+      if (p === '1') localStorage.setItem('umami.disabled', '1');
+      else if (p === '0') localStorage.removeItem('umami.disabled');
+    } catch (e) {}
+    window.__matrixUmamiBeforeSend = function (type, payload) {
+      try {
+        if (localStorage.getItem('umami.disabled') === '1') return false;
+        if (navigator.webdriver) return false;
+        if (/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent || '')) return false;
+        var h = window.location.hostname || '';
+        if (h === 'localhost' || h === '127.0.0.1' || /\.(pages\.dev|workers\.dev|instabox\.tech)$/i.test(h)) return false;
+      } catch (e) {}
+      return payload;
+    };
+  })();
+  </script>
+  <script defer src="https://umami-ruby-alpha-96.vercel.app/script.js" data-website-id="260de255-2ac2-4a9b-a17d-e4aec78f9ab1" data-domains="pacebowl.com,www.pacebowl.com" data-before-send="__matrixUmamiBeforeSend"></script>
+  <script defer src="/assets/js/pacebowl-math.js"></script>
+  <script defer src="/assets/js/pacebowl-pdf.js"></script>
+  <script defer src="/assets/js/pacebowl-feedback.js"></script>
+</head>
+<body>
+  <header class="pb-header">
+    <div class="pb-container pb-nav-inner">
+      <a href="/" class="pb-logo">
+        <span>🐾 PaceBowl</span>
+        <span class="pb-logo-badge">Pet Nutrition</span>
+      </a>
+      <nav class="pb-nav-links" aria-label="Primary Pet Calculators">
+        <a href="/tools/dog-calorie-feeding-calculator/" class="">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/" class="">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/" class="active">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/" class="">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/" class="">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/" class="">Puppy Weight</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pb-container">
+
+    <nav class="pb-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Puppy &amp; Kitten Feeding Schedule Calculator</span></nav>
+    <section class="pb-hero">
+      <div class="pb-pill">🐾 Pediatric NRC Growth Curves · 3–4 Meal Clock Schedule · Giant-Breed Safe Option</div>
+      <h1>Puppy &amp; Kitten Feeding Schedule Calculator (Age-Adjusted Daily Grams)</h1>
+      <p class="pb-aeo-answer"><strong>Growing puppies and kittens under 4 months need `3.0× / 2.5× RER` (`RER = 70 × kg^0.75`) split into 4 daily meals, stepping down to `2.5× / 2.0× RER` at 4–6 months (3 meals/day) and `2.0× / 1.8× RER` at 6–12 months (2–3 meals/day).</strong></p>
+    </section>
+
+    <aside class="pb-slowfeeder-strip" aria-label="Puppy slow-feeder pacing and privacy guide">
+      <div class="pb-slowfeeder-copy">
+        <strong>Puppy or kitten scarfing meals in 20 seconds and regurgitating?</strong>
+        <span>Splitting daily growth grams across 3–4 shallow slow-feeder meals curbs gulping and post-meal hiccups—100% free &amp; browser-private.</span>
+      </div>
+      <div class="pb-slowfeeder-actions">
+        <a href="/tools/puppy-adult-weight-calculator/" class="pb-sf-btn pb-sf-btn-primary">Predict Puppy Adult Weight &rarr;</a>
+        <a href="/privacy/" class="pb-sf-btn pb-sf-btn-secondary">100% Client-Side Zero-Login Privacy &rarr;</a>
+      </div>
+    </aside>
+
+    <section class="pb-calc-grid" aria-label="Puppy and Kitten Feeding Schedule Calculator">
+      <div class="pb-card">
+        <div class="pb-field">
+          <label for="gk-curve">1. Species &amp; Pediatric Growth Curve</label>
+          <select id="gk-curve">
+            <option value="puppy_standard" selected>Puppy — Standard Growth Curve (Toy / Small / Medium / Large)</option>
+            <option value="puppy_giant">Puppy — Giant-Breed Orthopedic Safe Curve (95+ lb Expected Adult)</option>
+            <option value="kitten_standard">Kitten — Feline Growth Curve (Weaning to 12 Months)</option>
+          </select>
+        </div>
+
+        <div class="pb-field">
+          <label for="gk-age">2. Current Age Stage (NRC / FEDIAF RER Multiplier)</label>
+          <select id="gk-age">
+            <option value="under_4m">Under 4 Months (Puppy 3.0× / Giant 2.6× / Kitten 2.5× RER · 4 meals)</option>
+            <option value="m4_to_6" selected>4 to 6 Months (Puppy 2.5× / Giant 2.2× / Kitten 2.0× RER · 3 meals)</option>
+            <option value="m6_to_12">6 to 12 Months (Puppy 2.0× / Giant 1.8× / Kitten 1.8× RER · 2–3 meals)</option>
+          </select>
+        </div>
+
+        <div class="pb-field">
+          <label for="gk-weight">3. Current Body Weight &amp; Meals Per Day</label>
+          <div class="pb-input-row">
+            <input id="gk-weight" type="number" min="0.5" max="160" step="0.25" value="15" aria-label="Current puppy or kitten weight">
+            <select id="gk-unit" style="max-width:95px;" aria-label="Weight unit">
+              <option value="lb" selected>lbs</option>
+              <option value="kg">kg</option>
+            </select>
+            <select id="gk-meals" style="max-width:140px;" aria-label="Meals per day">
+              <option value="4">4 meals / day</option>
+              <option value="3" selected>3 meals / day</option>
+              <option value="2">2 meals / day</option>
+            </select>
+          </div>
+          <div class="pb-hint">Re-weigh growing puppies and kittens every 14 days to keep portions aligned with lean skeletal growth.</div>
+        </div>
+
+        <div class="pb-field" style="margin-bottom:0;">
+          <label for="gk-kcal-kg">4. Puppy / Kitten Growth Food Label (<code>kcal/kg</code> &amp; <code>kcal/cup</code>)</label>
+          <div class="pb-input-row">
+            <div style="flex:1; min-width:0;">
+              <input id="gk-kcal-kg" type="number" min="2500" max="6000" step="10" value="3700" aria-label="Growth food kcal per kg">
+              <div class="pb-hint">Bag kcal/kg (avg 3,600–4,050)</div>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <input id="gk-kcal-cup" type="number" min="200" max="750" step="5" value="385" aria-label="Growth food kcal per cup">
+              <div class="pb-hint">Bag kcal/cup (avg 370–430)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-card pb-card-accent">
+        <div class="pb-kpi-grid">
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Daily Growth Calories</div>
+            <div class="pb-kpi-val" id="out-gk-mer">738 kcal</div>
+            <div class="pb-kpi-sub" id="out-gk-rer">Base RER: 295 kcal/day (2.5×)</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Daily Food Total</div>
+            <div class="pb-kpi-val" id="out-gk-day-g">199 g / day</div>
+            <div class="pb-kpi-sub" id="out-gk-day-c">1.92 cups / day total</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Exact Portion Per Meal</div>
+            <div class="pb-kpi-val" id="out-gk-meal-g">66 g / meal</div>
+            <div class="pb-kpi-sub" id="out-gk-meal-c">0.64 cup × 3 meals/day</div>
+          </div>
+          <div class="pb-kpi">
+            <div class="pb-kpi-label">Recommended Meal Clock</div>
+            <div class="pb-kpi-val" style="font-size:18px;" id="out-gk-freq">3 Meals / Day</div>
+            <div class="pb-kpi-sub" id="out-gk-clock">7:30 AM · 1:00 PM · 6:30 PM</div>
+          </div>
+        </div>
+
+        <div class="pb-table-wrap" style="margin:10px 0 12px;">
+          <table class="pb-table" aria-label="Live Growth Stage Progression Schedule">
+            <thead>
+              <tr><th>Growth Stage (at Current Weight)</th><th>Factor</th><th>Daily kcal</th><th>Meals</th><th>Per Meal</th></tr>
+            </thead>
+            <tbody id="out-gk-tbody">
+              <tr><td>Under 4 Months (8–16 Weeks)</td><td>3.0×</td><td>885 kcal</td><td>4×</td><td>60 g (0.57 c)</td></tr>
+              <tr style="background:#E8F3EC;"><td><strong>4 to 6 Months (Active)</strong></td><td><strong>2.5×</strong></td><td><strong>738 kcal</strong></td><td><strong>3×</strong></td><td><strong>66 g (0.64 c)</strong></td></tr>
+              <tr><td>6 to 12 Months (27–52 Weeks)</td><td>2.0×</td><td>590 kcal</td><td>2×</td><td>80 g (0.77 c)</td></tr>
+              <tr><td>Adult Maintenance (12+ mo)</td><td>1.6×</td><td>472 kcal</td><td>2×</td><td>64 g (0.61 c)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" id="btn-gk-pdf" class="pb-btn pb-btn-primary">📄 Download Printable A4 Puppy / Kitten Schedule (PDF)</button>
+      </div>
+    </section>
+
+    <aside class="pb-eeat" aria-label="Veterinary Standards Verification and E-E-A-T Notice">
+      <div class="pb-eeat-head">
+        <div class="pb-eeat-title-wrap">
+          <div class="pb-eeat-check" aria-hidden="true">✓</div>
+          <div>
+            <div class="pb-eeat-badges">
+              <span class="pb-eeat-kicker">Verified Pediatric Nutrition Compliance</span>
+              <span class="pb-eeat-pill">NRC 2006 · FEDIAF · WSAVA</span>
+            </div>
+            <p class="pb-eeat-meta">Formula audited &amp; unit-tested: <strong>December 2026</strong> by <a href="/methodology/"><strong>PaceBowl Pet Nutrition Editorial Board</strong></a></p>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="pb-eeat-action" onclick="var b=document.getElementById('pb-fb-trigger');if(b)b.click();">Report Formula Variance ✉</button>
+        </div>
+      </div>
+      <div class="pb-eeat-grid">
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">📐</span>
+          <div>
+            <strong>Pediatric Energy Step-Down</strong>
+            <span>Calibrated against <b>NRC (2006) Canine &amp; Feline Growth Equations</b> and <b>FEDIAF</b> stage multipliers from post-weaning through skeletal maturity.</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🩺</span>
+          <div>
+            <strong>Giant-Breed Joint Guardrail</strong>
+            <span>Large and giant-breed puppies (&gt;55–95+ lb adult) must eat AAFCO <b>Large-Breed Growth</b> diets with controlled calcium (0.8%–1.2% DM) and lean BCS 4–5/9 pacing.</span>
+          </div>
+        </div>
+        <div class="pb-eeat-item">
+          <span class="pb-eeat-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <strong>Open Formula &amp; Privacy</strong>
+            <span>100% browser-local with zero login. Inspect equations in <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md">algorithm.md</a> or our <a href="/methodology/">full methodology</a>.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="pb-section" aria-label="Step-by-step guide and mathematical formula">
+      <div class="pb-card">
+        <h2>How Do Puppy &amp; Kitten Calorie Needs Change From 8 Weeks to 12 Months?</h2>
+        <ol class="pb-steps">
+          <li class="pb-step">
+            <span class="pb-step-num">1</span>
+            <div><h3>Under 4 Months (8–16 Weeks): Peak Growth &amp; 4 Small Meals</h3><p>Rapid organ and bone development demands <strong>3.0× RER</strong> for standard puppies (<strong>2.6×</strong> giant breeds) and <strong>2.5× RER</strong> for kittens, divided across 4 meals to protect small stomachs and prevent toy-breed hypoglycemia.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">2</span>
+            <div><h3>4 to 6 Months (17–26 Weeks): Permanent Teeth &amp; 3 Meals/Day</h3><p>Growth velocity moderates to <strong>2.5× RER</strong> for puppies (<strong>2.2×</strong> giant breeds) and <strong>2.0× RER</strong> for kittens. Transition smoothly from 4 meals down to 3 evenly spaced slow-feeder meals.</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">3</span>
+            <div><h3>6 to 12 Months (27–52 Weeks): Adolescent Lean Conditioning</h3><p>Step down to <strong>2.0× RER</strong> for puppies and <strong>1.8× RER</strong> for giant breeds and kittens. Note: if your pet is spayed or neutered around 6 months, resting metabolism drops by ~15%–20%—monitor rib feel closely!</p></div>
+          </li>
+          <li class="pb-step">
+            <span class="pb-step-num">4</span>
+            <div><h3>Switch to Adult Food at Breed Maturity</h3><p>Small/medium dogs and cats transition to adult maintenance (1.6× dog / 1.2× indoor cat) at 10–12 months; large and giant breeds remain on large-breed puppy food until 15–24 months.</p></div>
+          </li>
+        </ol>
+        <h3>Exact Growth Formula &amp; Worked Examples</h3>
+        <pre class="pb-formula-box"><code>RER (kcal/day)      = round(70 * (current_weight_kg ^ 0.75))
+Growth MER (kcal)   = round(RER * age_stage_multiplier)
+Daily Grams (g/day) = round((Growth MER / food_kcal_per_kg) * 1000)
+Grams per Meal (g)  = round(Daily Grams / meals_per_day)</code></pre>
+        <p><strong>4-Month Puppy Example:</strong> A 15 lb (6.80 kg) 4-month-old puppy has Base RER = 295 kcal/day. At the 4–6 month 2.5× multiplier, daily MER = <strong>738 kcal/day</strong>—equal to <strong>199 g/day (1.92 cups)</strong> of 3,700 kcal/kg puppy kibble, or <strong>66 g (0.64 cup) per meal</strong> across 3 daily meals.</p>
+        <p><strong>4-Month Kitten Example:</strong> A 4.5 lb (2.04 kg) 4-month-old kitten has Base RER = 120 kcal/day. At 2.0× RER (4–6 months), daily MER = <strong>240 kcal/day</strong>—equal to <strong>60 g/day</strong> of 4,000 kcal/kg kitten food, or <strong>20 g per meal</strong> across 3 meals.</p>
+        <a class="pb-md-link" href="/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md">📄 Read Machine-Readable Algorithm Specification (algorithm.md)</a>
+      </div>
+    </section>
+
+    <section class="pb-section">
+      <h2>Age-Adjusted Puppy &amp; Kitten Daily Calorie &amp; Gram Chart (Reference Table)</h2>
+      <div class="pb-card pb-table-wrap">
+        <table class="pb-table">
+          <thead>
+            <tr>
+              <th>Species &amp; Current Weight</th>
+              <th>Base RER</th>
+              <th>Under 4 Mo (4 Meals/Day)</th>
+              <th>4–6 Months (3 Meals/Day)</th>
+              <th>6–12 Months (2–3 Meals/Day)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Kitten · 2.5 lb (1.1 kg)</strong></td><td>77 kcal</td><td>193 kcal · 48 g/day (12g × 4)</td><td>154 kcal · 39 g/day (13g × 3)</td><td>139 kcal · 35 g/day (18g × 2)</td></tr>
+            <tr><td><strong>Kitten · 4.5 lb (2.0 kg)</strong></td><td>120 kcal</td><td>300 kcal · 75 g/day (19g × 4)</td><td>240 kcal · 60 g/day (20g × 3)</td><td>216 kcal · 54 g/day (27g × 2)</td></tr>
+            <tr><td><strong>Kitten · 7.0 lb (3.2 kg)</strong></td><td>167 kcal</td><td>418 kcal · 105 g/day (26g × 4)</td><td>334 kcal · 84 g/day (28g × 3)</td><td>301 kcal · 75 g/day (38g × 2)</td></tr>
+            <tr><td><strong>Puppy · 5 lb (2.3 kg)</strong></td><td>130 kcal</td><td>390 kcal · 105 g/day (26g × 4)</td><td>325 kcal · 88 g/day (29g × 3)</td><td>260 kcal · 70 g/day (35g × 2)</td></tr>
+            <tr><td><strong>Puppy · 15 lb (6.8 kg)</strong></td><td>295 kcal</td><td>885 kcal · 239 g/day (60g × 4)</td><td>738 kcal · 199 g/day (66g × 3)</td><td>590 kcal · 159 g/day (80g × 2)</td></tr>
+            <tr><td><strong>Puppy · 30 lb (13.6 kg)</strong></td><td>496 kcal</td><td>1,488 kcal · 402 g/day (101g × 4)</td><td>1,240 kcal · 335 g/day (112g × 3)</td><td>992 kcal · 268 g/day (134g × 2)</td></tr>
+            <tr><td><strong>Giant Puppy · 45 lb (20.4 kg)</strong></td><td>672 kcal</td><td>1,747 kcal · 485 g/day (121g × 4)</td><td>1,478 kcal · 411 g/day (137g × 3)</td><td>1,210 kcal · 336 g/day (112g × 3)</td></tr>
+            <tr><td><strong>Giant Puppy · 70 lb (31.8 kg)</strong></td><td>936 kcal</td><td>2,434 kcal · 676 g/day (169g × 4)</td><td>2,059 kcal · 572 g/day (191g × 3)</td><td>1,685 kcal · 468 g/day (156g × 3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pb-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="pb-card">
+        <div class="pb-faq-item">
+          <h3>How much should a 4-month-old puppy or kitten eat per day?</h3>
+          <p><strong>At 4 months (entering the 4–6 month stage), a standard 15 lb (6.8 kg) puppy needs ~738 kcal/day (2.5× RER), or 199g of 3,700 kcal/kg puppy kibble split into 3 meals of 66g.</strong> A 4.5 lb (2.04 kg) 4-month-old kitten needs ~240 to 300 kcal/day (2.0×–2.5× RER), or 60g–75g/day across 3 to 4 meals.</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>How many times a day should puppies and kittens be fed by age?</h3>
+          <p><strong>Veterinarians recommend 4 meals per day from weaning to 4 months (especially for toy puppies prone to hypoglycemia), 3 meals per day from 4 to 6 months, and 2 to 3 meals per day from 6 to 12 months.</strong></p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>Why do giant-breed puppies need a lower calorie multiplier?</h3>
+          <p><strong>Excess calories and calcium in giant-breed puppies (Great Danes, Mastiffs, Saint Bernards, Bernese Mountain Dogs) accelerate bone growth faster than joint cartilage matures, increasing hip dysplasia and osteochondrosis risk.</strong> Our Giant-Breed curve moderates energy to 2.6× (&lt;4 mo), 2.2× (4–6 mo), and 1.8× RER (6–12+ mo).</p>
+        </div>
+        <div class="pb-faq-item">
+          <h3>How often should I recalculate my puppy or kitten's gram portions?</h3>
+          <p><strong>Re-weigh your puppy or kitten every 2 weeks during months 2 through 6.</strong> Even though the RER multiplier drops at 4 months and 6 months, rising body weight increases Base RER—recalculating bi-weekly keeps growth steady at BCS 4–5/9.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-section" aria-label="More Pet Feeding Calculators">
+      <h2>Explore More PaceBowl Pet Nutrition Calculators</h2>
+      <div class="pb-tools-grid">
+        <a href="/tools/puppy-adult-weight-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐶</div>
+            <h3>Puppy Adult Weight Predictor</h3>
+            <p>Estimate your puppy's full adult weight range and milestone growth chart by breed size.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/pet-food-cups-to-grams-converter/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">⚖️</div>
+            <h3>Pet Food Cups to Grams Converter</h3>
+            <p>Convert 1 cup of cat or dog kibble into grams and decode bag kcal/kg labels into meal scoops.</p>
+          </div>
+          <span class="pb-tool-cta">Open Converter &rarr;</span>
+        </a>
+        <a href="/tools/dog-food-transition-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🔄</div>
+            <h3>7-Day Dog Food Transition Chart</h3>
+            <p>Calorie-matched day-by-day old vs. new kibble mixing schedule when switching puppy to adult food.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🥫</div>
+            <h3>Wet + Dry Mixed Feeding Calculator</h3>
+            <p>Balance canned wet food and dry kibble by custom calorie split or 1-can top-up mode.</p>
+          </div>
+          <span class="pb-tool-cta">Open Mixed Calculator &rarr;</span>
+        </a>
+        <a href="/tools/dog-calorie-feeding-calculator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">🐕</div>
+            <h3>Dog Calorie &amp; Feeding Calculator</h3>
+            <p>Calculate exact daily kcal, grams, and cups using WSAVA RER/DER formulas.</p>
+          </div>
+          <span class="pb-tool-cta">Open Calculator &rarr;</span>
+        </a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/" class="pb-tool-card">
+          <div>
+            <div style="font-size:24px;">📋</div>
+            <h3>Weight-Loss &amp; Multi-Pet Fridge Card</h3>
+            <p>Safe BCS 6–9 ideal-weight RER trim plans plus a printable A4 4-pet sitter fridge feeding card.</p>
+          </div>
+          <span class="pb-tool-cta">Open Fridge Card Builder &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-footer">
+    <div class="pb-container pb-footer-inner">
+      <div>
+        <strong>PaceBowl Pet Nutrition Studio</strong> · Operated by Aeterna Paws Memorials LLC (Wyoming, USA) · Based on WSAVA &amp; NRC veterinary nutrition formulas. For educational use; consult your veterinarian for medical diets.
+      </div>
+      <div class="pb-footer-links">
+        <a href="/tools/dog-calorie-feeding-calculator/">Dog Calories</a>
+        <a href="/tools/pet-food-cups-to-grams-converter/">Cups to Grams</a>
+        <a href="/tools/wet-and-dry-mixed-feeding-calculator/">Wet + Dry Mix</a>
+        <a href="/tools/cat-calorie-feeding-calculator/">Cat Wet &amp; Dry</a>
+        <a href="/tools/puppy-and-kitten-feeding-schedule-calculator/">Puppy &amp; Kitten</a>
+        <a href="/tools/pet-weight-loss-and-fridge-chart-generator/">Weight Loss &amp; Chart</a>
+        <a href="/tools/barf-raw-dog-food-calculator/">BARF Raw</a>
+        <a href="/tools/dog-food-transition-calculator/">7-Day Transition</a>
+        <a href="/tools/puppy-adult-weight-calculator/">Puppy Weight</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:support@pacebowl.com">support@pacebowl.com</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function syncRecMeals() {
+        if (!window.PaceBowlMath) return;
+        var curveKey = document.getElementById('gk-curve').value;
+        var ageKey = document.getElementById('gk-age').value;
+        var curve = window.PaceBowlMath.GROWTH_CURVES[curveKey];
+        if (curve && curve.stages[ageKey]) {
+          document.getElementById('gk-meals').value = String(curve.stages[ageKey].recMeals);
+        }
+        run();
+      }
+
+      function run() {
+        if (!window.PaceBowlMath) return;
+        var r = window.PaceBowlMath.calcGrowthSchedule({
+          curve: document.getElementById('gk-curve').value,
+          ageBand: document.getElementById('gk-age').value,
+          weight: document.getElementById('gk-weight').value,
+          unit: document.getElementById('gk-unit').value,
+          meals: document.getElementById('gk-meals').value,
+          kcalPerKg: document.getElementById('gk-kcal-kg').value,
+          kcalPerCup: document.getElementById('gk-kcal-cup').value
+        });
+
+        document.getElementById('out-gk-mer').textContent = r.mer.toLocaleString() + ' kcal';
+        document.getElementById('out-gk-rer').textContent = 'Base RER: ' + r.rer.toLocaleString() + ' kcal/day (' + r.factor + '×)';
+        document.getElementById('out-gk-day-g').textContent = r.dailyGrams + ' g / day';
+        document.getElementById('out-gk-day-c').textContent = r.dailyCups + ' cups / day total';
+        document.getElementById('out-gk-meal-g').textContent = r.gramsPerMeal + ' g / meal';
+        document.getElementById('out-gk-meal-c').textContent = r.cupsPerMeal + ' cup × ' + r.meals + ' meals/day';
+        document.getElementById('out-gk-freq').textContent = r.meals + ' Meals / Day';
+        document.getElementById('out-gk-clock').textContent = r.clock;
+
+        document.getElementById('out-gk-tbody').innerHTML = r.stageRoadmap.map(function (st) {
+          var bg = st.isCurrent ? ' style="background:#E8F3EC;"' : '';
+          var open = st.isCurrent ? '<strong>' : '';
+          var close = st.isCurrent ? '</strong>' : '';
+          return '<tr' + bg + '><td>' + open + st.stageName + close + '</td><td>' + open + st.factor + '×' + close +
+            '</td><td>' + open + st.mer + ' kcal' + close + '</td><td>' + open + st.meals + '×' + close +
+            '</td><td>' + open + st.gramsPerMeal + ' g (' + st.cupsPerMeal + ' c)' + close + '</td></tr>';
+        }).join('');
+
+        window.__lastGk = r;
+      }
+
+      document.getElementById('gk-curve').addEventListener('change', syncRecMeals);
+      document.getElementById('gk-age').addEventListener('change', syncRecMeals);
+      ['gk-weight', 'gk-unit', 'gk-meals', 'gk-kcal-kg', 'gk-kcal-cup'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+
+      document.getElementById('btn-gk-pdf').addEventListener('click', function () {
+        var r = window.__lastGk;
+        if (!r || !window.PaceBowlPdf) return;
+        window.PaceBowlPdf.downloadFeedingChartPdf({
+          title: r.species + ' Age-Adjusted Feeding Schedule (' + r.mer + ' kcal/day)',
+          filename: 'PaceBowl-Puppy-Kitten-Feeding-Schedule.pdf',
+          summaryRows: [
+            ['Growth Profile & Weight:', r.weightLb + ' lbs (' + r.weightKg + ' kg) | ' + r.curveLabel],
+            ['Current Age Stage:', r.stageLabel + ' (' + r.factor + 'x RER = ' + r.mer + ' kcal/day)'],
+            ['Daily Food Total:', r.dailyGrams + ' g/day (' + r.dailyCups + ' cups/day)'],
+            ['Per-Meal Portion:', r.gramsPerMeal + ' g (' + r.cupsPerMeal + ' cup) x ' + r.meals + ' meals/day (' + r.clock + ')']
+          ],
+          tableTitle: 'STAGE-BY-STAGE MULTIPLIER ROADMAP (RE-WEIGH EVERY 14 DAYS)',
+          tableHeaders: ['Age Stage', 'Multiplier', 'Daily kcal', 'Meals/Day', 'Per Meal'],
+          tableRows: r.stageRoadmap.map(function (st) {
+            return [st.stageName + (st.isCurrent ? ' *' : ''), st.factor + 'x RER', st.mer + ' kcal', st.meals + 'x/day', st.gramsPerMeal + ' g (' + st.cupsPerMeal + ' c)'];
+          }),
+          notes: [
+            'Re-weigh your growing puppy or kitten every 2 weeks and update daily grams.',
+            'Keep training treats under 10% of daily calories (' + Math.round(r.mer * 0.1) + ' kcal/day).',
+            'Giant-breed puppies (>95 lb adult) should stay on AAFCO Large-Breed Growth calcium-controlled diets.'
+          ]
+        });
+      });
+
+      window.addEventListener('DOMContentLoaded', run);
+      setTimeout(run, 120);
+    })();
+  </script>
+</body>
+</html>

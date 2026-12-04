@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pacebowl.com/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://pacebowl.com/tools/dog-calorie-feeding-calculator/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://pacebowl.com/tools/barf-raw-dog-food-calculator/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://pacebowl.com/tools/dog-food-transition-calculator/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://pacebowl.com/tools/cat-calorie-feeding-calculator/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://pacebowl.com/tools/puppy-adult-weight-calculator/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://pacebowl.com/methodology/</loc><lastmod>2026-11-21</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://pacebowl.com/about/</loc><lastmod>2026-11-21</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
-  <url><loc>https://pacebowl.com/privacy/</loc><lastmod>2026-11-21</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
-  <url><loc>https://pacebowl.com/terms/</loc><lastmod>2026-11-21</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
+  <url><loc>https://pacebowl.com/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://pacebowl.com/tools/dog-calorie-feeding-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/pet-food-cups-to-grams-converter/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/cat-calorie-feeding-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/barf-raw-dog-food-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/dog-food-transition-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pacebowl.com/tools/puppy-adult-weight-calculator/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://pacebowl.com/methodology/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://pacebowl.com/about/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://pacebowl.com/privacy/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
+  <url><loc>https://pacebowl.com/terms/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
 </urlset>

@@ -90,8 +90,84 @@
       "turnaround_time": "instant (<1s client-side)",
       "pricing": "Free ($0)",
       "algorithm_markdown_url": "https://pacebowl.com/tools/puppy-adult-weight-calculator/algorithm.md"
+    },
+    {
+      "name": "pet_food_cups_to_grams_converter",
+      "description": "Convert dry cat food (100-125g/cup) and dog kibble between US measuring cups and grams, and convert bag kcal/kg + kcal/cup labels into daily WSAVA MER grams and meal scoops (free, <1s).",
+      "path": "/tools/pet-food-cups-to-grams-converter/",
+      "url": "https://pacebowl.com/tools/pet-food-cups-to-grams-converter/",
+      "algorithm": "grams_per_cup = (kcal_per_cup / kcal_per_kg) * 1000; daily_grams = (MER / kcal_per_kg) * 1000",
+      "input_schema": {
+        "preset": "cat_standard|low_density|high_protein|dog_standard|freeze_dried|bag_custom",
+        "cups": "number",
+        "grams": "number",
+        "kcalPerKg": "number",
+        "kcalPerCup": "number",
+        "weight": "number",
+        "stage": "string"
+      },
+      "output": "Exact g/cup density, two-way cups<->grams, daily WSAVA MER kcal, grams/meal, scoop fraction, printable A4 PDF",
+      "turnaround_time": "instant (<1s client-side)",
+      "pricing": "Free ($0)",
+      "algorithm_markdown_url": "https://pacebowl.com/tools/pet-food-cups-to-grams-converter/algorithm.md"
+    },
+    {
+      "name": "wet_and_dry_mixed_feeding_calculator",
+      "description": "Balance 3 oz (85g), 5.5 oz (156g), or 13 oz (370g) canned wet food and dry kibble for cats or dogs by custom calorie split (25/75, 50/50, 75/25) or 1-can top-up mode (free, <1s).",
+      "path": "/tools/wet-and-dry-mixed-feeding-calculator/",
+      "url": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/",
+      "algorithm": "dry_kcal = max(0, MER - wet_kcal); dry_grams = (dry_kcal / dry_kcal_per_100g) * 100",
+      "input_schema": {
+        "weight": "number",
+        "unit": "lb|kg",
+        "stage": "string",
+        "canPreset": "can_3oz|pouch_2_8oz|can_5_5oz|tub_10oz|can_13oz|custom",
+        "mode": "pct_split|fixed_cans",
+        "wetPct": "number",
+        "dryKcalPer100g": "number"
+      },
+      "output": "Daily & per-meal cans, wet oz/grams, dry grams/cups, food moisture ml/day, printable A4 PDF",
+      "turnaround_time": "instant (<1s client-side)",
+      "pricing": "Free ($0)",
+      "algorithm_markdown_url": "https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md"
+    },
+    {
+      "name": "puppy_and_kitten_feeding_schedule_calculator",
+      "description": "Calculate age-adjusted daily calories, grams, and 3-4 meal schedules for puppies and kittens across Under 4, 4-6, and 6-12 months including giant-breed orthopedic curves (free, <1s).",
+      "path": "/tools/puppy-and-kitten-feeding-schedule-calculator/",
+      "url": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/",
+      "algorithm": "MER = round(70 * kg^0.75) * age_stage_factor; grams_per_meal = ((MER / kcal_per_kg) * 1000) / meals",
+      "input_schema": {
+        "curve": "puppy_standard|puppy_giant|kitten_standard",
+        "ageBand": "under_4m|m4_to_6|m6_to_12",
+        "weight": "number",
+        "unit": "lb|kg",
+        "kcalPerKg": "number"
+      },
+      "output": "Daily kcal, daily grams, meals/day clock schedule, grams/meal, multi-stage growth table, printable A4 PDF",
+      "turnaround_time": "instant (<1s client-side)",
+      "pricing": "Free ($0)",
+      "algorithm_markdown_url": "https://pacebowl.com/tools/puppy-and-kitten-feeding-schedule-calculator/algorithm.md"
+    },
+    {
+      "name": "pet_weight_loss_and_fridge_chart_generator",
+      "description": "Compute safe BCS 6-9 ideal-weight RER weight-loss and senior portions for dogs and cats, plus build a printable A4 4-pet household & sitter fridge feeding card (free, <1s, zero login).",
+      "path": "/tools/pet-weight-loss-and-fridge-chart-generator/",
+      "url": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/",
+      "algorithm": "ideal_kg = current_kg / (1 + (BCS - 5) * 0.10); target_kcal = round(70 * ideal_kg^0.75) * factor",
+      "input_schema": {
+        "mode": "dog_loss_10|cat_loss_08|dog_senior_12|cat_senior_11|dog_stubborn_08",
+        "currentWeight": "number",
+        "bcs": "5|6|7|8|9",
+        "kcalPerKg": "number",
+        "pets": "up to 4 household pets"
+      },
+      "output": "Ideal target weight, safe daily kcal & grams/meal, weekly 1-2% loss guardrail, printable A4 multi-pet fridge card",
+      "turnaround_time": "instant (<1s client-side)",
+      "pricing": "Free ($0)",
+      "algorithm_markdown_url": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md"
     }
   ],
   "methodology_url": "https://pacebowl.com/methodology/",
-  "last_audited": "2026-11-21"
+  "last_audited": "2026-12-04"
 }
