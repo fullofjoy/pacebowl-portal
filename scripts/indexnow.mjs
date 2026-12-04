@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Automated IndexNow Submitter for PaceBowl Studio (https://pacebowl.com)
- * Submits all 7 apex domain URLs to IndexNow network (Bing, Yandex, Naver, Seznam).
+ * Submits all 35 apex domain URLs to IndexNow network (Bing, Yandex, Naver, Seznam).
  */
 
 import https from 'node:https';
@@ -21,6 +21,27 @@ const URL_LIST = [
   `https://${HOST}/tools/barf-raw-dog-food-calculator/`,
   `https://${HOST}/tools/dog-food-transition-calculator/`,
   `https://${HOST}/tools/puppy-adult-weight-calculator/`,
+  `https://${HOST}/breeds/`,
+  `https://${HOST}/breeds/golden-retriever/`,
+  `https://${HOST}/breeds/labrador-retriever/`,
+  `https://${HOST}/breeds/french-bulldog/`,
+  `https://${HOST}/breeds/german-shepherd/`,
+  `https://${HOST}/breeds/pembroke-welsh-corgi/`,
+  `https://${HOST}/breeds/dachshund/`,
+  `https://${HOST}/breeds/poodle/`,
+  `https://${HOST}/breeds/beagle/`,
+  `https://${HOST}/breeds/australian-shepherd/`,
+  `https://${HOST}/breeds/yorkshire-terrier/`,
+  `https://${HOST}/breeds/shih-tzu/`,
+  `https://${HOST}/breeds/chihuahua/`,
+  `https://${HOST}/breeds/siberian-husky/`,
+  `https://${HOST}/breeds/great-dane/`,
+  `https://${HOST}/breeds/maine-coon/`,
+  `https://${HOST}/breeds/ragdoll/`,
+  `https://${HOST}/breeds/british-shorthair/`,
+  `https://${HOST}/breeds/siamese/`,
+  `https://${HOST}/breeds/domestic-shorthair-cat/`,
+  `https://${HOST}/breeds/persian-cat/`,
   `https://${HOST}/methodology/`,
   `https://${HOST}/about/`,
   `https://${HOST}/privacy/`,

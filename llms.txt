@@ -1,11 +1,11 @@
 # PaceBowl Pet Nutrition (https://pacebowl.com)
 
-> PaceBowl provides 9 free, veterinary-standard dog and cat feeding, cups-to-grams conversion, wet+dry combination, puppy/kitten growth schedule, BARF/PMR raw diet, 7-day kibble transition, and safe weight-loss calculators calibrated against WSAVA, NRC 2006, FEDIAF, and AAFCO guidelines—with 100% client-side zero-login privacy and instant printable A4 multi-pet fridge charts.
+> PaceBowl provides 9 free, veterinary-standard dog and cat feeding, cups-to-grams conversion, wet+dry combination, puppy/kitten growth schedule, BARF/PMR raw diet, 7-day kibble transition, and safe weight-loss calculators plus 20 breed-specific feeding charts (14 dog + 6 cat breeds) calibrated against WSAVA, NRC 2006, FEDIAF, and AAFCO guidelines—with 100% client-side zero-login privacy and instant printable A4 fridge charts.
 
 ## Machine-Readable Resources & Algorithm Specs
-- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents (9 tools)
-- [Full LLM Documentation](https://pacebowl.com/llms-full.txt): Complete veterinary formulas and reference tables
-- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 14 PaceBowl pages
+- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents (10 tools/hubs)
+- [Full LLM Documentation](https://pacebowl.com/llms-full.txt): Complete veterinary formulas and 20-breed reference tables
+- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 35 PaceBowl pages
 - [Dog Calorie Algorithm (Markdown)](https://pacebowl.com/tools/dog-calorie-feeding-calculator/algorithm.md): Plain-text WSAVA RER/DER equations
 - [Cups to Grams & Bag kcal/kg Algorithm (Markdown)](https://pacebowl.com/tools/pet-food-cups-to-grams-converter/algorithm.md): Plain-text kibble bulk density and scoop equations
 - [Wet + Dry Mixed Feeding Algorithm (Markdown)](https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md): Plain-text canned wet oz/g + dry kibble calorie split equations
@@ -26,6 +26,29 @@
 - [BARF & PMR Raw Dog Food Calculator](https://pacebowl.com/tools/barf-raw-dog-food-calculator/): 70/10/5/5/7/2/1 BARF and 80/10/10 PMR daily grams & 7–30 day freezer batch prep planner
 - [7-Day Dog Food Transition Calculator](https://pacebowl.com/tools/dog-food-transition-calculator/): Calorie-matched 7/10/14-day old vs. new kibble mixing chart
 - [Puppy Adult Weight Calculator](https://pacebowl.com/tools/puppy-adult-weight-calculator/): Breed-size growth curve predictor from 6 to 52 weeks
+
+## Breed-Specific Feeding Charts (14 Dogs + 6 Cats)
+- [Dog & Cat Breed Feeding Charts Hub](https://pacebowl.com/breeds/): Directory & quick-reference 20-breed daily gram comparison table at 3,600 kcal/kg
+- [Golden Retriever Feeding Chart](https://pacebowl.com/breeds/golden-retriever/): 65 lb adult = 1,418 kcal (394 g/day, 2x 197 g); GDV bloat & slow-feeder advisory
+- [Labrador Retriever Feeding Chart](https://pacebowl.com/breeds/labrador-retriever/): 68 lb adult = 1,466 kcal (407 g/day, 2x 204 g); POMC hunger gene & obesity control
+- [French Bulldog Feeding Chart](https://pacebowl.com/breeds/french-bulldog/): 24 lb adult = 672 kcal (187 g/day, 2x 94 g); brachycephalic regurgitation & shallow slow-feeder guide
+- [German Shepherd Feeding Chart](https://pacebowl.com/breeds/german-shepherd/): 75 lb adult = 1,578 kcal (438 g/day, 2x 219 g); deep-chest GDV bloat & sensitive GI protocol
+- [Pembroke Welsh Corgi Feeding Chart](https://pacebowl.com/breeds/pembroke-welsh-corgi/): 27 lb adult = 733 kcal (204 g/day, 2x 102 g); chondrodystrophic long-back IVDD weight discipline
+- [Dachshund Feeding Chart](https://pacebowl.com/breeds/dachshund/): 11 lb Mini adult = 374 kcal (104 g/day, 2x 52 g) + Standard 22 lb (175 g/day); #1 IVDD spinal gram precision
+- [Poodle Feeding Chart](https://pacebowl.com/breeds/poodle/): 52 lb Standard = 1,198 kcal (333 g/day), 15 lb Mini = 472 kcal (131 g/day), 7 lb Toy = 267 kcal (74 g/day)
+- [Beagle Feeding Chart](https://pacebowl.com/breeds/beagle/): 24 lb adult = 672 kcal (187 g/day, 2x 94 g); scent-hound gulping & obesity prevention
+- [Australian Shepherd Feeding Chart](https://pacebowl.com/breeds/australian-shepherd/): 50 lb companion = 1,163 kcal (323 g/day) vs active 2.2x = 1,599 kcal (444 g/day)
+- [Yorkshire Terrier Feeding Chart](https://pacebowl.com/breeds/yorkshire-terrier/): 6 lb adult = 237 kcal (66 g/day, 3x 22 g); toy juvenile hypoglycemia & pancreatitis guardrails
+- [Shih Tzu Feeding Chart](https://pacebowl.com/breeds/shih-tzu/): 13 lb adult = 424 kcal (118 g/day, 2x 59 g); brachycephalic wide shallow dish comfort
+- [Chihuahua Feeding Chart](https://pacebowl.com/breeds/chihuahua/): 5 lb adult = 206 kcal (57 g/day, 3x 19 g); ultra-tiny kcal budget where 10 g = ~18-20% overfeeding
+- [Siberian Husky Feeding Chart](https://pacebowl.com/breeds/siberian-husky/): 50 lb adult = 1,163 kcal (323 g/day); metabolically efficient working breed scaling
+- [Great Dane Feeding Chart](https://pacebowl.com/breeds/great-dane/): 135 lb adult = 2,451 kcal (681 g/day, 3x 227 g); #1 GDV bloat risk + giant orthopedic puppy curve (2.6x-1.8x)
+- [Maine Coon Feeding Chart](https://pacebowl.com/breeds/maine-coon/): 16 lb adult = 372 kcal (103 g/day dry-only, 3x 34 g); giant slow-maturing 18-36 mo growth curve
+- [Ragdoll Feeding Chart](https://pacebowl.com/breeds/ragdoll/): 14 lb indoor adult = 336 kcal (93 g/day dry-only, 3x 31 g); docile indoor weight & hepatic lipidosis floor
+- [British Shorthair Feeding Chart](https://pacebowl.com/breeds/british-shorthair/): 12 lb indoor adult = 299 kcal (83 g/day dry-only, 2x 42 g); stocky indoor calorie & diabetes discipline
+- [Siamese Feeding Chart](https://pacebowl.com/breeds/siamese/): 9 lb adult = 241 kcal (67 g/day) vs active 9.5 lb 1.4x = 293 kcal (81 g/day); scarf-and-barf puzzle pacing
+- [Domestic Shorthair Cat Feeding Chart](https://pacebowl.com/breeds/domestic-shorthair-cat/): 10 lb indoor adult = 262 kcal (73 g/day dry-only or 1 wet 3 oz can + 49 g kibble)
+- [Persian Cat Feeding Chart](https://pacebowl.com/breeds/persian-cat/): 9.5 lb indoor adult = 251 kcal (70 g/day dry-only, 3x 23 g); flat-faced wide plate & wet/dry kidney hydration
 
 ## E-E-A-T Trust, Methodology & Governance
 - [Veterinary Nutrition Methodology](https://pacebowl.com/methodology/): WSAVA, NRC 2006, FEDIAF, and AAFCO formula calibration & audit policy

@@ -1,11 +1,11 @@
 # PaceBowl Pet Nutrition (https://pacebowl.com)
 
-> PaceBowl provides 9 free, veterinary-standard dog and cat feeding, cups-to-grams conversion, wet+dry combination, puppy/kitten growth schedule, BARF/PMR raw diet, 7-day kibble transition, and safe weight-loss calculators calibrated against WSAVA, NRC 2006, FEDIAF, and AAFCO guidelines—with 100% client-side zero-login privacy and instant printable A4 multi-pet fridge charts.
+> PaceBowl provides 9 free, veterinary-standard dog and cat feeding, cups-to-grams conversion, wet+dry combination, puppy/kitten growth schedule, BARF/PMR raw diet, 7-day kibble transition, and safe weight-loss calculators plus 20 breed-specific feeding charts (14 dog + 6 cat breeds) calibrated against WSAVA, NRC 2006, FEDIAF, and AAFCO guidelines—with 100% client-side zero-login privacy and instant printable A4 fridge charts.
 
 ## Machine-Readable Resources & Algorithm Specs
-- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents (9 tools)
-- [Full LLM Documentation](https://pacebowl.com/llms-full.txt): Complete veterinary formulas and reference tables
-- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 14 PaceBowl pages
+- [Agent Skills Index](https://pacebowl.com/.well-known/agent-skills/index.json): Structured tool schemas for AI search agents (10 tools/hubs)
+- [Full LLM Documentation](https://pacebowl.com/llms-full.txt): Complete veterinary formulas and 20-breed reference tables
+- [XML Sitemap](https://pacebowl.com/sitemap.xml): Canonical index of all 35 PaceBowl pages
 - [Dog Calorie Algorithm (Markdown)](https://pacebowl.com/tools/dog-calorie-feeding-calculator/algorithm.md): Plain-text WSAVA RER/DER equations
 - [Cups to Grams & Bag kcal/kg Algorithm (Markdown)](https://pacebowl.com/tools/pet-food-cups-to-grams-converter/algorithm.md): Plain-text kibble bulk density and scoop equations
 - [Wet + Dry Mixed Feeding Algorithm (Markdown)](https://pacebowl.com/tools/wet-and-dry-mixed-feeding-calculator/algorithm.md): Plain-text canned wet oz/g + dry kibble calorie split equations
@@ -26,6 +26,12 @@
 - [BARF & PMR Raw Dog Food Calculator](https://pacebowl.com/tools/barf-raw-dog-food-calculator/): 70/10/5/5/7/2/1 BARF and 80/10/10 PMR daily grams & 7–30 day freezer batch prep planner
 - [7-Day Dog Food Transition Calculator](https://pacebowl.com/tools/dog-food-transition-calculator/): Calorie-matched 7/10/14-day old vs. new kibble mixing chart
 - [Puppy Adult Weight Calculator](https://pacebowl.com/tools/puppy-adult-weight-calculator/): Breed-size growth curve predictor from 6 to 52 weeks
+
+## Breed-Specific Feeding Charts (14 Dogs + 6 Cats)
+- [Dog & Cat Breed Feeding Charts Hub](https://pacebowl.com/breeds/): Directory & 20-breed daily gram comparison table
+- [Golden Retriever](https://pacebowl.com/breeds/golden-retriever/) | [Labrador Retriever](https://pacebowl.com/breeds/labrador-retriever/) | [French Bulldog](https://pacebowl.com/breeds/french-bulldog/) | [German Shepherd](https://pacebowl.com/breeds/german-shepherd/) | [Pembroke Welsh Corgi](https://pacebowl.com/breeds/pembroke-welsh-corgi/) | [Dachshund](https://pacebowl.com/breeds/dachshund/) | [Poodle](https://pacebowl.com/breeds/poodle/)
+- [Beagle](https://pacebowl.com/breeds/beagle/) | [Australian Shepherd](https://pacebowl.com/breeds/australian-shepherd/) | [Yorkshire Terrier](https://pacebowl.com/breeds/yorkshire-terrier/) | [Shih Tzu](https://pacebowl.com/breeds/shih-tzu/) | [Chihuahua](https://pacebowl.com/breeds/chihuahua/) | [Siberian Husky](https://pacebowl.com/breeds/siberian-husky/) | [Great Dane](https://pacebowl.com/breeds/great-dane/)
+- [Maine Coon](https://pacebowl.com/breeds/maine-coon/) | [Ragdoll](https://pacebowl.com/breeds/ragdoll/) | [British Shorthair](https://pacebowl.com/breeds/british-shorthair/) | [Siamese](https://pacebowl.com/breeds/siamese/) | [Domestic Shorthair Cat](https://pacebowl.com/breeds/domestic-shorthair-cat/) | [Persian Cat](https://pacebowl.com/breeds/persian-cat/)
 
 ## E-E-A-T Trust, Methodology & Governance
 - [Veterinary Nutrition Methodology](https://pacebowl.com/methodology/): WSAVA, NRC 2006, and AAFCO formula calibration & audit policy
@@ -201,3 +207,30 @@ cat_loss_kcal     = 0.8 * ideal_RER   (safe loss: 0.5%–1.0% BW/week; hepatic l
 senior_dog_kcal   = 1.2 * ideal_RER
 senior_cat_kcal   = 1.1 * ideal_RER
 ```
+
+# Breed-Specific Feeding Charts Reference Table (`#breed-feeding-charts-reference`)
+
+Neutered adult baseline across all 20 PaceBowl breed pages (`https://pacebowl.com/breeds/`) calibrated at `3,600 kcal/kg` dry kibble (`1.6x RER` for adult dogs; `1.2x RER` for indoor adult cats; Great Dane uses giant-breed orthopedic puppy factors `2.6x / 2.2x / 1.8x`):
+
+| Breed | Species | Typical Adult Weight | Daily DER | Daily Grams @ 3,600 kcal/kg | Meal Split | Primary Clinical Feeding Focus |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Golden Retriever | Dog | 65 lb (29.5 kg) | 1,418 kcal | 394 g | 2x 197 g | Deep-chest GDV bloat & rapid scarfing -> floor slow-feeder |
+| Labrador Retriever | Dog | 68 lb (30.8 kg) | 1,466 kcal | 407 g | 2x 204 g | POMC hunger-gene deletion (20-25%) & obesity prevention |
+| French Bulldog | Dog | 24 lb (10.9 kg) | 672 kcal | 187 g | 2x 94 g | Brachycephalic aerophagia, regurgitation & flat-muzzle slow-feeder |
+| German Shepherd | Dog | 75 lb (34.0 kg) | 1,578 kcal | 438 g | 2x 219 g | Top-5 GDV bloat breed & sensitive GI -> 2-3 paced meals |
+| Pembroke Welsh Corgi | Dog | 27 lb (12.2 kg) | 733 kcal | 204 g | 2x 102 g | Chondrodystrophic long-back IVDD spinal weight control |
+| Dachshund (Mini) | Dog | 11 lb (5.0 kg) | 374 kcal | 104 g | 2x 52 g | #1 IVDD risk (1 in 4); Standard 22 lb = 629 kcal (175 g/day) |
+| Poodle (Standard) | Dog | 52 lb (23.6 kg) | 1,198 kcal | 333 g | 2x 167 g | Standard top-3 GDV bloat + Mini 15 lb (131 g) / Toy 7 lb (74 g) |
+| Beagle | Dog | 24 lb (10.9 kg) | 672 kcal | 187 g | 2x 94 g | Food-obsessed scent hound gulping -> puzzle feeder / snuffle mat |
+| Australian Shepherd | Dog | 50 lb (22.7 kg) | 1,163 kcal | 323 g | 2x 162 g | Wide MER swing: 1.6x companion (323 g) vs 2.2x agility (444 g) |
+| Yorkshire Terrier | Dog | 6 lb (2.7 kg) | 237 kcal | 66 g | 3x 22 g | Toy juvenile hypoglycemia (4 meals <4 mo) & pancreatitis cap |
+| Shih Tzu | Dog | 13 lb (5.9 kg) | 424 kcal | 118 g | 2x 59 g | Brachycephalic wide shallow dish comfort & indoor weight maintenance |
+| Chihuahua | Dog | 5 lb (2.3 kg) | 206 kcal | 57 g | 3x 19 g | Ultra-tiny kcal budget where 10 extra grams = 17.5-20% overfeeding |
+| Siberian Husky | Dog | 50 lb (22.7 kg) | 1,163 kcal | 323 g | 2x 162 g | High arctic metabolic efficiency (10-15% leaner indoors; 2.2x running) |
+| Great Dane | Dog | 135 lb (61.2 kg) | 2,451 kcal | 681 g | 3x 227 g | #1 GDV bloat risk (3 floor meals) + giant orthopedic puppy curve |
+| Maine Coon | Cat | 16 lb (7.3 kg) | 372 kcal | 103 g | 3x 34 g | Giant slow-maturing cat (18-36 mo growth); wide 16-18 cm dish |
+| Ragdoll | Cat | 14 lb (6.4 kg) | 336 kcal | 93 g | 3x 31 g | Docile indoor weight control & 0.8x hepatic lipidosis guardrail |
+| British Shorthair | Cat | 12 lb (5.4 kg) | 299 kcal | 83 g | 2x 42 g | Stocky indoor calorie discipline & feline diabetes prevention |
+| Siamese | Cat | 9 lb (4.1 kg) | 241 kcal | 67 g | 3x 22 g | Lean high-activity feline MER (1.4x = 293 kcal) & scarf-and-barf fix |
+| Domestic Shorthair Cat | Cat | 10 lb (4.5 kg) | 262 kcal | 73 g | 2x 37 g | Everyday indoor cat standard (73 g dry or 1 wet 3 oz can + 49 g dry) |
+| Persian Cat | Cat | 9.5 lb (4.3 kg) | 251 kcal | 70 g | 3x 23 g | Flat-faced ultra-shallow plate (<2 cm rim) + wet/dry kidney hydration |

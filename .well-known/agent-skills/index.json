@@ -166,6 +166,26 @@
       "turnaround_time": "instant (<1s client-side)",
       "pricing": "Free ($0)",
       "algorithm_markdown_url": "https://pacebowl.com/tools/pet-weight-loss-and-fridge-chart-generator/algorithm.md"
+    },
+    {
+      "name": "breed_feeding_charts",
+      "description": "Pre-filled interactive WSAVA daily calorie, gram, scoop-fraction, and 6-row life-stage feeding charts for 20 top dog and cat breeds (14 dogs + 6 cats) with breed-specific clinical advisories and printable A4 PDFs (free, <1s).",
+      "path": "/breeds/",
+      "url": "https://pacebowl.com/breeds/",
+      "algorithm": "RER = round(70 * kg^0.75); DER = round(RER * breed_life_stage_factor); daily_grams = round((DER / kcal_per_kg) * 1000)",
+      "input_schema": {
+        "breedSlug": "golden-retriever|labrador-retriever|french-bulldog|german-shepherd|pembroke-welsh-corgi|dachshund|poodle|beagle|australian-shepherd|yorkshire-terrier|shih-tzu|chihuahua|siberian-husky|great-dane|maine-coon|ragdoll|british-shorthair|siamese|domestic-shorthair-cat|persian-cat",
+        "weight": "number",
+        "unit": "lb|kg",
+        "stage": "under_4m|m4_to_6|m6_to_12|neutered_adult|active_adult|weight_loss|senior",
+        "kcalPerKg": "number",
+        "kcalPerCup": "number",
+        "meals": "number"
+      },
+      "output": "Daily kcal, daily grams, grams/meal, US cup scoop fraction, 6-row life-stage table, breed clinical risk advisory, printable A4 PDF",
+      "turnaround_time": "instant (<1s client-side)",
+      "pricing": "Free ($0)",
+      "algorithm_markdown_url": "https://pacebowl.com/tools/dog-calorie-feeding-calculator/algorithm.md"
     }
   ],
   "methodology_url": "https://pacebowl.com/methodology/",
